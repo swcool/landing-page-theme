@@ -1,35 +1,53 @@
-# Landing Page Jekyll theme
+# iPlayground Website
 
-Jekyll theme based on [landing-page bootstrap theme ](http://startbootstrap.com/templates/landing-page/)
+🍏 The official website of iPlayground.
 
-## How to use
- - Place a image in `/img/services/`
- - Create posts to display your services. Use the follow as an example:
+## Quick start
 
-```txt
----
-layout: default
-img: ipad.png
-category: Services
-title: The service title
----
-The description of this service
+For the 2026 website:
+
+```bash
+git clone https://github.com/iplayground/iplayground.github.io.git
+cd iplayground.github.io/2026
+npm install
+npm run dev
 ```
 
-## Demo
-View this jekyll theme in action [here](https://swcool.github.io/landing-page-theme)
+For legacy year websites that have a `dev` folder:
 
-## Screenshot
-![screenshot](https://raw.githubusercontent.com/swcool/landing-page-theme/master/img/screenshot.png)
+```bash
+git clone https://github.com/iplayground/iplayground.github.io.git
+cd iplayground.github.io/{year}/dev
+yarn install
+yarn start
+```
 
-===
+## Build and deploy
 
-For more Jekyll details, read [documentation](http://jekyllrb.com/).
-This Jekyll theme used [Freelancer Jekyll theme](https://github.com/jeromelachaud/freelancer-theme/) as reference.
+The 2026 website has no build step. It is deployed directly from `2026/` as raw
+HTML/CSS/JS via GitHub Pages. To check it locally before deploy:
 
-## License
-The contents of this repository are licensed under the [Apache
-2.0](http://www.apache.org/licenses/LICENSE-2.0.html).
+```bash
+cd iplayground.github.io/2026
+npm run dev
+```
 
-## Version
-1.0.1
+Then commit and push from the repository root:
+
+```bash
+cd ..
+git add 2026
+git commit -m "Update 2026 website"
+git push
+```
+
+For legacy year websites that have a `dev` folder:
+
+```bash
+cd iplayground.github.io/{year}/dev
+yarn build
+cd ..
+git add .
+git commit -m "your commit"
+git push
+```

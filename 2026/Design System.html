@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh-Hant" data-mode="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Design System · Swift in the Wild</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hue: 28;
+    --accent: oklch(0.72 0.19 var(--hue));
+    --accent-2: oklch(0.78 0.18 calc(var(--hue) + 40));
+    --accent-3: oklch(0.68 0.20 calc(var(--hue) - 60));
+    --bg: #000; --surface: #0a0a0a; --surface-2: #131313;
+    --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #6e6e73;
+    --rule: rgba(255,255,255,0.12); --rule-2: rgba(255,255,255,0.06);
+    --f-sans: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+    --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --maxw: 1200px; --gutter: 48px;
+  }
+  html[data-mode="light"] {
+    --bg: #fbfbfd; --surface: #fff; --surface-2: #f5f5f7;
+    --ink: #1d1d1f; --ink-2: #515154; --ink-3: #86868b;
+    --rule: rgba(0,0,0,0.12); --rule-2: rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--f-sans); background: var(--bg); color: var(--ink);
+    font-size: 15px; line-height: 1.55; letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+  a { color: inherit; }
+  code { font-family: var(--f-mono); font-size: 12px; }
+
+  /* ============ Header ============ */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--rule-2);
+  }
+  header.top .row {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 13px; }
+  .brand .mark {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: conic-gradient(from 180deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  }
+  .brand .sep { color: var(--ink-3); }
+  .brand .crumb { color: var(--ink-2); font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .mode-switch {
+    display: inline-flex; background: var(--surface);
+    border: 1px solid var(--rule); border-radius: 999px;
+    padding: 3px; font-family: var(--f-mono); font-size: 11px;
+  }
+  .mode-switch button {
+    font: inherit; color: var(--ink-2); background: none; border: 0;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .mode-switch button.active { background: var(--ink); color: var(--bg); }
+
+  /* ============ Hero ============ */
+  .hero {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .hero .eyebrow {
+    font-family: var(--f-mono); font-size: 11px; color: var(--ink-2);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .hero .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 600; letter-spacing: -0.035em; line-height: 1;
+    margin: 0; max-width: 18ch;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(110deg, var(--accent), var(--accent-2) 45%, var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p {
+    margin-top: 20px; max-width: 640px;
+    font-size: 17px; color: var(--ink-2);
+  }
+  .hero .meta {
+    margin-top: 36px; display: flex; gap: 28px; flex-wrap: wrap;
+    font-family: var(--f-mono); font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .hero .meta span strong { color: var(--ink); font-weight: 500; margin-left: 6px; }
+
+  /* ============ Section ============ */
+  section.ds {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .sec-head { display: flex; align-items: baseline; gap: 20px; margin-bottom: 40px; flex-wrap: wrap; }
+  .sec-head .num {
+    font-family: var(--f-mono); font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.14em;
+  }
+  .sec-head h2 {
+    font-size: 32px; font-weight: 500; letter-spacing: -0.03em; margin: 0;
+  }
+  .sec-head .desc { color: var(--ink-2); font-size: 14px; margin-left: auto; max-width: 420px; }
+
+  /* ============ Color ============ */
+  .pal-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .pal-grid.ink { grid-template-columns: repeat(3, 1fr); }
+  .swatch {
+    border: 1px solid var(--rule); border-radius: 12px; overflow: hidden;
+    background: var(--surface);
+  }
+  .swatch .chip { height: 120px; }
+  .swatch .body { padding: 14px 16px; }
+  .swatch .name { font-weight: 500; font-size: 14px; }
+  .swatch .token { font-family: var(--f-mono); font-size: 11px; color: var(--ink-2); margin-top: 3px; }
+  .swatch .val { font-family: var(--f-mono); font-size: 10px; color: var(--ink-3); margin-top: 8px; letter-spacing: 0.04em; }
+
+  .accent-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 16px;
+  }
+  .hue-control {
+    display: flex; align-items: center; gap: 16px; padding: 16px;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  .hue-control label { font-family: var(--f-mono); font-size: 11px; color: var(--ink-2); letter-spacing: 0.1em; text-transform: uppercase; }
+  .hue-control input[type="range"] { flex: 1; accent-color: var(--accent); }
+  .hue-control .val { font-family: var(--f-mono); font-size: 13px; color: var(--ink); min-width: 48px; text-align: right; }
+
+  /* ============ Typography ============ */
+  .type-row {
+    display: grid; grid-template-columns: 160px 1fr; gap: 32px;
+    padding: 24px 0; border-bottom: 1px solid var(--rule-2);
+  }
+  .type-row:last-child { border-bottom: 0; }
+  .type-meta .name { font-weight: 500; font-size: 14px; }
+  .type-meta .spec { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); margin-top: 4px; letter-spacing: 0.04em; }
+  .type-sample { overflow: hidden; }
+  .type-sample.display { font-size: clamp(48px, 7vw, 96px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; }
+  .type-sample.display .gradient {
+    background: linear-gradient(110deg, var(--accent), var(--accent-2) 45%, var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .type-sample.h1 { font-size: 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+  .type-sample.h2 { font-size: 36px; font-weight: 500; letter-spacing: -0.025em; }
+  .type-sample.h3 { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
+  .type-sample.lead { font-size: 19px; color: var(--ink-2); line-height: 1.5; }
+  .type-sample.body { font-size: 16px; line-height: 1.55; color: var(--ink); }
+  .type-sample.small { font-size: 13px; color: var(--ink-2); }
+  .type-sample.mono {
+    font-family: var(--f-mono); font-size: 11px; color: var(--ink-2);
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+
+  /* ============ Spacing / Radii ============ */
+  .scale-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .scale-card {
+    padding: 20px; border: 1px solid var(--rule); border-radius: 12px;
+    background: var(--surface); display: flex; flex-direction: column; gap: 14px;
+  }
+  .scale-card .demo {
+    background: var(--surface-2); border: 1px dashed var(--rule);
+    height: 80px; display: grid; place-items: center;
+  }
+  .scale-card .box {
+    background: var(--accent); opacity: 0.9;
+  }
+  .scale-card .label { display: flex; justify-content: space-between; align-items: center; }
+  .scale-card .name { font-weight: 500; font-size: 13px; }
+  .scale-card .val { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); }
+
+  .radii-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .radii-card {
+    padding: 24px; border: 1px solid var(--rule);
+    background: var(--surface); text-align: center;
+  }
+  .radii-card .shape {
+    width: 72px; height: 72px; margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+  .radii-card .name { font-weight: 500; font-size: 13px; }
+  .radii-card .val { font-family: var(--f-mono); font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+
+  /* ============ Components ============ */
+  .comp-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .comp-card {
+    border: 1px solid var(--rule); border-radius: 12px; background: var(--surface);
+    overflow: hidden;
+  }
+  .comp-card .head {
+    padding: 14px 18px; border-bottom: 1px solid var(--rule-2);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .comp-card .head .title { font-weight: 500; font-size: 13px; }
+  .comp-card .head .tag { font-family: var(--f-mono); font-size: 10px; color: var(--ink-3); letter-spacing: 0.1em; }
+  .comp-card .demo {
+    padding: 40px 24px; background: var(--surface-2);
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; min-height: 140px;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    padding: 12px 24px; border-radius: 999px;
+    background: var(--ink); color: var(--bg);
+    font-size: 14px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; border: 0; cursor: pointer;
+  }
+  .btn-ghost {
+    padding: 12px 24px; border-radius: 999px;
+    border: 1px solid var(--rule); color: var(--ink);
+    font-size: 14px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; background: transparent; cursor: pointer;
+  }
+  .btn-accent {
+    padding: 12px 24px; border-radius: 999px;
+    background: var(--accent); color: #000;
+    font-size: 14px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; border: 0; cursor: pointer;
+  }
+
+  /* Eyebrow pill */
+  .eyebrow-pill {
+    font-family: var(--f-mono); font-size: 12px;
+    color: var(--ink-2); letter-spacing: 0.12em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border: 1px solid var(--rule); border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
+  }
+  .eyebrow-pill .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  /* Date stripe */
+  .date-stripe {
+    display: inline-flex; align-items: center; gap: 20px;
+    padding: 12px 24px; border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    font-family: var(--f-mono); font-size: 12px;
+  }
+  .date-stripe .sep { width: 1px; height: 12px; background: var(--rule); }
+  .date-stripe strong { font-weight: 500; color: var(--ink); }
+  .date-stripe .label { color: var(--ink-3); text-transform: uppercase; font-size: 10px; letter-spacing: 0.1em; margin-right: 4px; }
+
+  /* Countdown */
+  .countdown {
+    display: flex; gap: 0; border: 1px solid var(--rule); border-radius: 12px;
+    background: var(--surface); overflow: hidden;
+  }
+  .countdown .cell {
+    flex: 1; padding: 20px 28px; text-align: center;
+    border-right: 1px solid var(--rule-2);
+  }
+  .countdown .cell:last-child { border-right: 0; }
+  .countdown .cell .num {
+    font-size: 36px; font-weight: 300; letter-spacing: -0.03em; line-height: 1;
+    font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .countdown .cell .lab {
+    margin-top: 8px; font-family: var(--f-mono); font-size: 10px;
+    color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* Card */
+  .preview-card {
+    width: 280px; padding: 24px; border-radius: 16px;
+    background: var(--surface); border: 1px solid var(--rule);
+  }
+  .preview-card .tag { font-family: var(--f-mono); font-size: 10px; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; }
+  .preview-card h3 { margin: 10px 0 8px; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+  .preview-card p { margin: 0; color: var(--ink-2); font-size: 13px; }
+
+  /* Segmented */
+  .segmented {
+    display: inline-flex; background: var(--surface-2);
+    border: 1px solid var(--rule); border-radius: 999px; padding: 3px;
+    font-family: var(--f-mono); font-size: 11px;
+  }
+  .segmented button {
+    font: inherit; color: var(--ink-2); background: none; border: 0;
+    padding: 8px 16px; border-radius: 999px; cursor: pointer; letter-spacing: 0.04em;
+  }
+  .segmented button.active { background: var(--ink); color: var(--bg); }
+
+  /* Footer */
+  footer {
+    padding: 48px 0 64px;
+    font-family: var(--f-mono); font-size: 11px; color: var(--ink-3);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  footer .row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  footer a { color: var(--ink-2); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    :root { --gutter: 24px; }
+    .pal-grid, .pal-grid.ink { grid-template-columns: repeat(2, 1fr); }
+    .scale-grid, .radii-grid { grid-template-columns: repeat(2, 1fr); }
+    .comp-grid { grid-template-columns: 1fr; }
+    .type-row { grid-template-columns: 1fr; gap: 12px; }
+    .accent-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <div class="brand">
+      <div class="mark"></div>
+      <span>Swift in the Wild</span>
+      <span class="sep">/</span>
+      <span class="crumb">Design System v1.0</span>
+    </div>
+    <div class="mode-switch" id="modeSwitch">
+      <button data-mode="light">Light</button>
+      <button data-mode="dark" class="active">Dark</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> FOUNDATIONS · COMPONENTS · PATTERNS</div>
+    <h1><span class="gradient">Design System.</span><br/>Tokens & building blocks.</h1>
+    <p>The visual language behind the iPlayground 2026 CFP site — color, type, spacing, and the reusable patterns that hold it together. Tweak the hue to see the whole system retheme live.</p>
+    <div class="meta">
+      <span>Version <strong>1.0</strong></span>
+      <span>Tokens <strong>42</strong></span>
+      <span>Components <strong>12</strong></span>
+      <span>Modes <strong>Light · Dark</strong></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLOR ============ -->
+<section class="ds" id="color">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">01 / COLOR</span>
+      <h2>Color</h2>
+      <p class="desc">A single brand hue drives three accents via OKLCH. Surface + ink roles stay consistent across light/dark.</p>
+    </div>
+
+    <div class="hue-control">
+      <label>Brand Hue</label>
+      <input type="range" id="hueSlider" min="0" max="360" value="28" step="1" />
+      <span class="val" id="hueVal">28°</span>
+    </div>
+
+    <!-- Accents -->
+    <div class="pal-grid" style="margin-bottom: 32px;">
+      <div class="swatch">
+        <div class="chip" style="background: var(--accent);"></div>
+        <div class="body">
+          <div class="name">Accent</div>
+          <div class="token">--accent</div>
+          <div class="val">oklch(0.72 0.19 H)</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--accent-2);"></div>
+        <div class="body">
+          <div class="name">Accent 2</div>
+          <div class="token">--accent-2</div>
+          <div class="val">oklch(0.78 0.18 H+40)</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--accent-3);"></div>
+        <div class="body">
+          <div class="name">Accent 3</div>
+          <div class="token">--accent-3</div>
+          <div class="val">oklch(0.68 0.20 H−60)</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: linear-gradient(110deg, var(--accent), var(--accent-2) 45%, var(--accent-3));"></div>
+        <div class="body">
+          <div class="name">Gradient</div>
+          <div class="token">text-gradient</div>
+          <div class="val">110deg · accent → 2 → 3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Surfaces -->
+    <div class="pal-grid" style="margin-bottom: 32px;">
+      <div class="swatch">
+        <div class="chip" style="background: var(--bg); border-bottom: 1px solid var(--rule);"></div>
+        <div class="body">
+          <div class="name">Background</div>
+          <div class="token">--bg</div>
+          <div class="val">page base</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--surface); border-bottom: 1px solid var(--rule);"></div>
+        <div class="body">
+          <div class="name">Surface</div>
+          <div class="token">--surface</div>
+          <div class="val">cards · nav</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--surface-2); border-bottom: 1px solid var(--rule);"></div>
+        <div class="body">
+          <div class="name">Surface 2</div>
+          <div class="token">--surface-2</div>
+          <div class="val">raised · insets</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--surface); position: relative;">
+          <div style="position:absolute;top:50%;left:10%;right:10%;height:1px;background:var(--rule);"></div>
+          <div style="position:absolute;top:70%;left:10%;right:10%;height:1px;background:var(--rule-2);"></div>
+        </div>
+        <div class="body">
+          <div class="name">Rules</div>
+          <div class="token">--rule / --rule-2</div>
+          <div class="val">12% / 6% alpha</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ink -->
+    <div class="pal-grid ink">
+      <div class="swatch">
+        <div class="chip" style="background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 48px; font-weight: 700; letter-spacing: -0.04em;">Aa</div>
+        <div class="body">
+          <div class="name">Ink</div>
+          <div class="token">--ink</div>
+          <div class="val">primary text</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--surface); color: var(--ink-2); display: grid; place-items: center; font-size: 48px; font-weight: 500; letter-spacing: -0.04em;">Aa</div>
+        <div class="body">
+          <div class="name">Ink 2</div>
+          <div class="token">--ink-2</div>
+          <div class="val">secondary</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background: var(--surface); color: var(--ink-3); display: grid; place-items: center; font-size: 48px; font-weight: 400; letter-spacing: -0.04em;">Aa</div>
+        <div class="body">
+          <div class="name">Ink 3</div>
+          <div class="token">--ink-3</div>
+          <div class="val">labels · meta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TYPE ============ -->
+<section class="ds" id="type">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">02 / TYPE</span>
+      <h2>Typography</h2>
+      <p class="desc">Inter for everything, JetBrains Mono for eyebrow labels, timestamps, and anything systemy.</p>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="name">Display</div>
+        <div class="spec">Inter / 700 / clamp(64, 10vw, 160)<br/>tracking −0.045em / leading 0.92</div>
+      </div>
+      <div class="type-sample display"><span class="gradient">Swift in the Wild.</span></div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="name">H1 · Section</div>
+        <div class="spec">Inter / 600 / 56px<br/>tracking −0.03em</div>
+      </div>
+      <div class="type-sample h1">Tokens & building blocks</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="name">H2 · Section head</div>
+        <div class="spec">Inter / 500 / 36px<br/>tracking −0.025em</div>
+      </div>
+      <div class="type-sample h2">The visual language</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="name">H3 · Card title</div>
+        <div class="spec">Inter / 500 / 22px</div>
+      </div>
+      <div class="type-sample h3">Session · Keynote</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="name">Lead</div>
+        <div class="spec">Inter / 400 / 19px<br/>ink-2 / leading 1.5</div>
+      </div>
+      <div class="type-sample lead">A warm-up paragraph under hero titles that invites people in without shouting. Generous line-height, muted ink.</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="name">Body</div>
+        <div class="spec">Inter / 400 / 16px<br/>leading 1.55</div>
+      </div>
+      <div class="type-sample body">Regular paragraph text for explanations, FAQ answers, and everything in between. Comfortable to read in long blocks.</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="name">Small</div>
+        <div class="spec">Inter / 400 / 13px<br/>ink-2</div>
+      </div>
+      <div class="type-sample small">Meta details, secondary UI copy, footnotes.</div>
+    </div>
+
+    <div class="type-row">
+      <div class="type-meta">
+        <div class="name">Mono · Eyebrow</div>
+        <div class="spec">JetBrains Mono / 11px<br/>tracking 0.14em / UPPERCASE</div>
+      </div>
+      <div class="type-sample mono">CALL FOR PROPOSALS · 徵稿正式開跑</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPACING / RADII ============ -->
+<section class="ds" id="spacing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">03 / SPACING</span>
+      <h2>Spacing & Radii</h2>
+      <p class="desc">Spacing is freeform — we scale sections generously with 48/72/96/120 and cards with 16/20/24. Radii are opinionated.</p>
+    </div>
+
+    <h3 style="font-weight:500;font-size:16px;margin:0 0 16px;color:var(--ink-2);font-family:var(--f-mono);letter-spacing:0.1em;text-transform:uppercase;">Spacing scale</h3>
+    <div class="scale-grid" style="margin-bottom: 48px;">
+      <div class="scale-card">
+        <div class="demo"><div class="box" style="width: 8px; height: 8px;"></div></div>
+        <div class="label"><span class="name">xs</span><span class="val">8px</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="demo"><div class="box" style="width: 16px; height: 16px;"></div></div>
+        <div class="label"><span class="name">sm</span><span class="val">16px</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="demo"><div class="box" style="width: 24px; height: 24px;"></div></div>
+        <div class="label"><span class="name">md</span><span class="val">24px</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="demo"><div class="box" style="width: 48px; height: 48px;"></div></div>
+        <div class="label"><span class="name">lg</span><span class="val">48px (gutter)</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="demo"><div class="box" style="width: 72px; height: 72px;"></div></div>
+        <div class="label"><span class="name">xl</span><span class="val">72px</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="demo"><div class="box" style="width: 72px; height: 72px; background: var(--accent-2);"></div></div>
+        <div class="label"><span class="name">2xl</span><span class="val">96px</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="demo"><div class="box" style="width: 72px; height: 72px; background: var(--accent-3);"></div></div>
+        <div class="label"><span class="name">3xl</span><span class="val">120px (section)</span></div>
+      </div>
+      <div class="scale-card">
+        <div class="demo" style="padding: 0; position: relative;">
+          <div style="position: absolute; inset: 0; background: repeating-linear-gradient(90deg, var(--rule) 0, var(--rule) 1px, transparent 1px, transparent 80px);"></div>
+          <div class="box" style="width: 60%; height: 20px; position: relative; z-index: 1;"></div>
+        </div>
+        <div class="label"><span class="name">max-w</span><span class="val">1280px</span></div>
+      </div>
+    </div>
+
+    <h3 style="font-weight:500;font-size:16px;margin:0 0 16px;color:var(--ink-2);font-family:var(--f-mono);letter-spacing:0.1em;text-transform:uppercase;">Radii</h3>
+    <div class="radii-grid">
+      <div class="radii-card">
+        <div class="shape" style="border-radius: 6px;"></div>
+        <div class="name">Small</div>
+        <div class="val">6px</div>
+      </div>
+      <div class="radii-card">
+        <div class="shape" style="border-radius: 12px;"></div>
+        <div class="name">Medium</div>
+        <div class="val">12px</div>
+      </div>
+      <div class="radii-card">
+        <div class="shape" style="border-radius: 20px;"></div>
+        <div class="name">Large</div>
+        <div class="val">20px</div>
+      </div>
+      <div class="radii-card">
+        <div class="shape" style="border-radius: 999px;"></div>
+        <div class="name">Pill</div>
+        <div class="val">999px</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPONENTS ============ -->
+<section class="ds" id="components">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">04 / COMPONENTS</span>
+      <h2>Components</h2>
+      <p class="desc">The reusable patterns. All adapt to light/dark and re-tint with the brand hue.</p>
+    </div>
+
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="head"><span class="title">Buttons</span><span class="tag">PILL · 999px</span></div>
+        <div class="demo">
+          <button class="btn-primary">Primary action</button>
+          <button class="btn-ghost">Secondary</button>
+          <button class="btn-accent">Accent CTA</button>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="head"><span class="title">Eyebrow pill</span><span class="tag">MONO · 12PX</span></div>
+        <div class="demo">
+          <div class="eyebrow-pill"><span class="dot"></span> CALL FOR PROPOSALS · 徵稿開跑</div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="head"><span class="title">Date stripe</span><span class="tag">PILL</span></div>
+        <div class="demo">
+          <div class="date-stripe">
+            <span><span class="label">When</span><strong>2026.05.24</strong></span>
+            <span class="sep"></span>
+            <span><span class="label">Where</span><strong>Taipei</strong></span>
+            <span class="sep"></span>
+            <span><span class="label">Deadline</span><strong>06.19</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="head"><span class="title">Countdown</span><span class="tag">TABULAR-NUMS</span></div>
+        <div class="demo">
+          <div class="countdown">
+            <div class="cell"><div class="num">58</div><div class="lab">Days</div></div>
+            <div class="cell"><div class="num">12</div><div class="lab">Hours</div></div>
+            <div class="cell"><div class="num">34</div><div class="lab">Min</div></div>
+            <div class="cell"><div class="num">07</div><div class="lab">Sec</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="head"><span class="title">Preview card</span><span class="tag">RADIUS 16</span></div>
+        <div class="demo">
+          <div class="preview-card">
+            <div class="tag">TRACK · iOS</div>
+            <h3>SwiftUI in production</h3>
+            <p>What we learned shipping a SwiftUI-first app to 200k users — the wins, the surprises, and a few rewrites we regret.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="head"><span class="title">Segmented control</span><span class="tag">MONO</span></div>
+        <div class="demo">
+          <div class="segmented">
+            <button class="active">All</button>
+            <button>iOS</button>
+            <button>AI</button>
+            <button>Product</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATTERNS ============ -->
+<section class="ds" id="patterns">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">05 / PATTERNS</span>
+      <h2>Patterns</h2>
+      <p class="desc">Compositions where the pieces come together.</p>
+    </div>
+
+    <!-- Hero pattern mini -->
+    <div style="border:1px solid var(--rule);border-radius:16px;background:var(--surface-2);padding:80px 40px;text-align:center;position:relative;overflow:hidden;isolation:isolate;margin-bottom:32px;">
+      <div style="position:absolute;inset:-100px;z-index:-1;background:radial-gradient(circle at 30% 30%,var(--accent) 0%,transparent 50%),radial-gradient(circle at 70% 60%,var(--accent-2) 0%,transparent 50%),radial-gradient(circle at 50% 90%,var(--accent-3) 0%,transparent 50%);filter:blur(60px);opacity:.35;"></div>
+      <div class="eyebrow-pill" style="margin-bottom:24px;"><span class="dot"></span> HERO PATTERN</div>
+      <div style="font-size:clamp(36px,6vw,72px);font-weight:700;letter-spacing:-0.04em;line-height:0.95;max-width:16ch;margin:0 auto;">
+        <span style="background:linear-gradient(110deg,var(--accent),var(--accent-2) 45%,var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent;">Big gradient title</span><br/>
+        <span style="font-weight:300;color:var(--ink-2);">with a muted subtitle underneath.</span>
+      </div>
+      <p style="color:var(--ink-2);max-width:480px;margin:24px auto 0;">Key ingredients: eyebrow pill, gradient display type, thin-weight subtitle in ink-2, soft blurred color blobs as key art.</p>
+      <div style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary">Primary CTA →</button>
+        <button class="btn-ghost">Learn more</button>
+      </div>
+    </div>
+
+    <!-- Footer pattern mini -->
+    <div style="background:var(--ink);color:var(--bg);padding:80px 40px;border-radius:16px;position:relative;overflow:hidden;">
+      <div class="eyebrow-pill" style="margin-bottom:24px;border-color:rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.6);"><span class="dot"></span> FOOTER PATTERN · HIGH CONTRAST</div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;">
+        <div>
+          <div style="font-size:20px;font-weight:600;margin-bottom:12px;">iPlayground</div>
+          <p style="color:color-mix(in srgb, var(--bg) 60%, transparent);font-size:14px;line-height:1.6;">High contrast finish using inverted roles. The footer always uses a heavy weight compared to the main content.</p>
+        </div>
+        <div>
+          <h4 style="font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--bg);opacity:0.9;">Links</h4>
+          <ul style="list-style:none;padding:0;margin:12px 0 0;font-size:14px;color:color-mix(in srgb, var(--bg) 70%, transparent);display:flex;flex-direction:column;gap:8px;">
+            <li>Link item</li>
+            <li>Link item</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--bg);opacity:0.9;">Social</h4>
+          <ul style="list-style:none;padding:0;margin:12px 0 0;font-size:14px;color:color-mix(in srgb, var(--bg) 70%, transparent);display:flex;flex-direction:column;gap:8px;">
+            <li>Twitter</li>
+            <li>Discord</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="ds" id="download" style="border-bottom:0;">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="num">06 / EXPORT</span>
+      <h2>Get the tokens</h2>
+      <p class="desc">Drop this into any project to inherit the whole palette, typography, and spacing system.</p>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+      <p style="color:var(--ink-2);">Design tokens are now integrated into <code>shared.css</code>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>Design System · Swift in the Wild — iPlayground 2026</span>
+    <span>Tokens integrated into <strong style="color:var(--ink-2);font-weight:500;">css/shared.css</strong></span>
+  </div>
+</footer>
+
+<script>
+// ===== Init =====
+const mqlDS = window.matchMedia("(prefers-color-scheme: dark)");
+function setDSMode(m) {
+  document.documentElement.dataset.mode = m;
+  document.querySelectorAll("#modeSwitch button").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+  try { localStorage.setItem("appearance", m); } catch(e) {}
+}
+
+const savedDSMode = (() => { try { return localStorage.getItem("appearance"); } catch(e) { return null; } })();
+const savedHue = (() => { try { return localStorage.getItem("hue"); } catch(e) { return null; } })() || 28;
+
+setDSMode(savedDSMode || (mqlDS.matches ? "dark" : "light"));
+document.documentElement.style.setProperty("--hue", savedHue);
+document.getElementById("hueSlider").value = savedHue;
+document.getElementById("hueVal").textContent = savedHue + "°";
+
+document.getElementById("modeSwitch").addEventListener("click", (e) => {
+  if (e.target.tagName === "BUTTON") setDSMode(e.target.dataset.mode);
+});
+
+// Hue slider
+const slider = document.getElementById("hueSlider");
+const hueVal = document.getElementById("hueVal");
+slider.addEventListener("input", (e) => {
+  const h = Number(e.target.value);
+  document.documentElement.style.setProperty("--hue", h);
+  hueVal.textContent = h + "°";
+  try { localStorage.setItem("hue", h); } catch(e) {}
+});
+</script>
+
+</body>
+</html>

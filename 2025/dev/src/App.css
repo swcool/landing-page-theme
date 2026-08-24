@@ -1,0 +1,158 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.App-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-color: rgba(8, 14, 38);
+}
+
+.App-small-logo {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  width: 120px;
+  height: auto;
+}
+
+.App-main {
+  background-color: #010006;
+}
+
+.navigation-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 80px;
+  z-index: 1000;
+  background: black;
+  /* box-shadow: 0 2px 8px rgba(0,0,0,0.08); */
+  /* align-items: center; */
+  /* justify-content: flex-start; */
+  /* gap: 16px; */
+}
+
+.title {
+  font-size: 110px;
+  font-weight: 700;
+  margin-bottom: 100px;
+  line-height: 1.2;
+}
+
+.location {
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  align-items: center; 
+  gap: 8px;
+  font-size: 40px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.datetime {
+  font-size: 40px;
+  color: #ffffff;
+}
+
+.substack-embed-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 12px;
+}
+
+@media (max-width: 720px) {
+  .title {
+    font-size: 55px;       
+    margin-bottom: 50px;
+  }
+
+  .location,
+  .datetime {
+    font-size: 20px;
+  }
+}
+
+.App-footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: #ffffff;
+  background-color: #191919;
+}
+
+.footer {
+  background-color: #111;
+  color: #ddd;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.footer-logo {
+  width: 160px;
+  margin-top: 5rem;
+  margin-bottom: 5rem;
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.footer-icons a {
+  color: #fff;
+  transition: transform 0.2s ease;
+}
+
+.footer-icons a:hover {
+  transform: scale(1.15);
+  color: #ccc;
+}
+
+.footer-copy {
+  font-size: 14px;
+  color: #fff;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

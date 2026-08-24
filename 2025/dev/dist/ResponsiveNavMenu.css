@@ -1,0 +1,177 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@800&display=swap");
+.app-small-logo {
+  display: flex;
+  position: fixed;
+  top: 20px;
+  left: 40px;
+  width: 7.5rem;
+  height: auto;
+}
+
+.nav-container {
+  display: flex;
+  position: absolute;
+  top: 1rem;
+  right: 0.5rem;
+}
+
+.nav-desktop {
+  display: flex;
+}
+
+.nav-mobile {
+  display: none;
+}
+
+.navigation-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-right: 2rem;
+}
+
+.navigation-buttons button {
+  background-color: transparent;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.navigation-buttons button:hover {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.link-button {
+  gap: 1.5rem;
+  display: flex;
+}
+
+.join-link-button {
+  width: fit-content;
+  height: 30px;
+  z-index: 999;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: #f0f0f0;
+  color: #222;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  padding: 8px 20px 6px 20px;
+  font-family: "Poppins", "Montserrat", "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.join-link-button:hover {
+  background-color: #e5e5e5;
+  transform: scale(1.03);
+}
+
+.mobile-fullscreen-menu {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  width: 100vw;
+  height: auto;
+  background: #ffffff;
+  z-index: 1000;
+  padding: 12px 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* 上半：導覽按鈕 */
+.mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.mobile-menu-links button, a {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #111;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 6px;
+  text-decoration: none;
+}
+
+/* 下半：語言切換 */
+.mobile-language-select {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.mobile-language-select button {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #111;
+  cursor: pointer;
+}
+
+/* 小螢幕下隱藏 desktop，顯示 mobile */
+@media (max-width: 1080px) {
+  .nav-container {
+    top: 0px;
+    right: 0px;
+  }
+  .nav-desktop {
+    display: none;
+  }
+  .nav-mobile {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    display: flex;
+  }
+  .hamburger-btn {
+    background: none;
+    border: none;
+    font-size: 36px;
+    color: white;
+    cursor: pointer;
+    position: relative;
+    z-index: 1100;
+  }
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+  }
+  .mobile-menu button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    padding: 8px 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+}
+
+/*# sourceMappingURL=ResponsiveNavMenu.css.map */

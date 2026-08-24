@@ -1,0 +1,59 @@
+{
+    "lang": {
+        "zh": "繁體中文",
+        "en": "英文",
+        "ja": "日文",
+        "placeholder": "選擇語言"
+    },
+    "appleInviesImage": "appleInvites_zhTW.png",
+    "mainTitle": "iPlayground 2025",
+    "addressTitle": "政大公企中心",
+    "about": {
+        "title": "關於活動",
+        "section1": "大概是從 2010 年開始 app 開發蓬勃發展，我們陸續在各個研討會中有聽到 app 開發的題目，但是都偏淺。隨著年資漸長，有一群人覺得入門的題目無法滿足他們，開始往海外尋找，當時被海外研討會的深度廣度衝擊到，覺得台灣也該有這樣的舞台！所以 2018 年舉辦第一屆 <strong>iPlayground</strong>。",
+        "section2": "從那年起，<strong>iPlayground</strong> 就不是一場普通的研討會。這些年，我們嘗試過兩天制、一天制、workshop、企業專場，甚至還有職涯諮詢室。講者陣容從國內大神到國外講師，主題橫跨開發、測試、管理、入門指引、業界觀察，還有大家最愛的小道消息與生存智慧。每年都像一場新的冒險。",
+        "section3": "2025 年的 <strong>iPlayground</strong>，我們帶著七年來的累積與進化，以全新面貌回歸！不只是研討會，更像一場技術人的嘉年華。你會看到熟悉的熱情，也會體驗從未出現過的創新企劃。"
+    },
+    "staff": {
+        "title": "工作人員"
+    },
+    "location": {
+        "title": "活動地點",
+        "address": "106 台北市大安區金華街 187 號",
+        "transportationTitle": "交通方式",
+        "byBusTitle": "搭乘公車",
+        "byBusContent": "0南、214、214直、237、253、606、670、671",
+        "byMRTTitle": "搭乘捷運",
+        "byMRTContent": "淡水線(紅線) / 蘆洲線(橘線) → 東門站 3 號出口：步行約 6-8 分鐘<br/>新店線(綠線) / 蘆洲線(橘線) → 古亭站 4 號出口：至和平東路轉搭 214、606 公車至公企中心站。",
+        "contactNumberTitle": "聯絡電話",
+        "contactNumberContent": "02-23419151",
+        "relatedLinksTitle": "相關網址",
+        "relatedLinksContent": "其他資訊連結"
+    },
+    "schedule": {
+        "title": "行程表",
+        "apiUrl": "https://raw.githubusercontent.com/iplayground/SessionData/refs/heads/2025/v1/schedule.json",
+        "HackMDtitle": "HackMD共筆"
+    },
+    "speakers": {
+        "title": "講者群",
+        "modalTitle": "講者",
+        "apiUrl": "https://raw.githubusercontent.com/iplayground/SessionData/refs/heads/2025/v1/speakers.json"
+    },
+    "sponsors": {
+        "specialThankstitle": "特別感謝",
+        "sponsorsTitle": "贊助廠商",
+        "individualSponsorsTitle": "個人贊助",
+        "diamond": "鑽石",
+        "silver": "白銀",
+        "bronze": "青銅",
+        "special": "特別贊助"
+    },
+    "join": "加入活動",
+    "hackMD": "HackMD 共筆",
+    "becomeASpeakerTitle": "成為講者",
+    "codeOfConduct": {
+        "title": "行為準則",
+        "content": "iPlayground 致力於為所有參與者提供一個友善、專業、包容的環境。\n我們期望所有與會者、演講者、贊助商和志工都能遵守以下行為準則：\n\n1. 相互尊重\n- 尊重每一位參與者，不論其背景、身份或觀點如何。\n- 避免使用冒犯性語言或行為，包括但不限於政治立場、性別、種族、宗教、年齡、外表或殘疾的言論。\n- 對他人保持善意及同理心。\n\n2. 專業交流\n- 保持開放和專業的態度進行交流與討論。\n- 聆聽他人觀點，即使您不同意也應保持禮貌。\n- 在提出不同觀點時，請著重於想法而非針對個人。\n\n3. 營造安全環境\n- 不容忍任何形式的騷擾、威脅或歧視行為。\n- 尊重他人的個人空間和界限。\n- 如果您感到不舒服或察覺他人遭遇類似情況，請立即聯繫工作人員。\n\n4. 尊重知識產權\n- 未經許可，不得錄音、錄影演講內容。\n- 分享他人的想法或作品時，請註明出處。\n\n5. 負責任的行為\n- 在使用社交媒體時，請遵守相同的尊重原則。\n- 注意自身行為不影響他人或活動進行。\n\n6. 遵守場地規定\n- 請遵守場地的所有安全規定和使用指引。\n- 愛護場地設施，室內全面禁止吸菸，保持環境整潔。\n- 會議廳內禁止飲食，如需飲食請至會議廳外。\n\n違規處理\n- 如有違反本行為準則的情況，主辦方保留要求違規者離場，取消其參與資格，或採取其他適當措施的權力，且不予退費。\n\n報告機制\n如果您遇到或目睹任何違反本準則的行為，請立即聯繫現場工作人員或發送郵件至 support@iplayground.io。\n我們承諾會認真對待每一份報告，並採取適當行動。\n\n感謝您的配合，讓我們共同創造一個積極、專業、令人愉快的 iPlayground 體驗！"
+    }
+}

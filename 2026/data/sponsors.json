@@ -1,0 +1,50 @@
+{
+  "sponsors": [
+    {
+      "title": { "zh": "青銅級", "en": "Bronze" },
+      "items": [
+        {
+          "name": "KKTIX",
+          "picture": "https://raw.githubusercontent.com/iplayground/SessionData/develop/images/sponsors/logo_kktix.png",
+          "link": "https://kktix.com/"
+        },
+        {
+          "name": "PicCollage",
+          "picture": "https://raw.githubusercontent.com/iplayground/SessionData/develop/images/sponsors/logo_piccollage.png",
+          "link": "https://picc.co/"
+        },
+        {
+          "name": "RevenueCat",
+          "picture": "https://raw.githubusercontent.com/iplayground/SessionData/develop/images/sponsors/logo_revenuecat.png",
+          "link": "https://revenuecat.com/"
+        },
+        {
+          "name": "TSMC",
+          "picture": "https://raw.githubusercontent.com/iplayground/SessionData/develop/images/sponsors/logo_tsmc.png",
+          "link": "https://www.tsmc.com/chinese"
+        }
+      ]
+    },
+    {
+      "title": { "zh": "特別贊助", "en": "Special" },
+      "items": [
+        {
+          "name": "Robert Walters",
+          "picture": "https://raw.githubusercontent.com/iplayground/SessionData/develop/images/sponsors/logo_robert_walters.png",
+          "link": "https://www.robertwalters.com.tw/zh/"
+        },
+        {
+          "name": "豐才管顧 Emerald Talent",
+          "picture": "https://raw.githubusercontent.com/iplayground/SessionData/develop/images/sponsors/logo_emerald_talent_white.png",
+          "link": "https://www.emerald-talent.co"
+        }
+      ]
+    }
+  ],
+  "personal": [
+    { "name": "Andy", "icon": null, "link": null },
+    { "name": "Dada", "icon": "https://iplayground.io/2018/static/media/14362711_1443783055638586_3924866533217962148_o.e5215d5b.jpg", "link": "https://twitter.com/nalydadad" },
+    { "name": "Superbil", "icon": "https://avatars1.githubusercontent.com/u/59567?s=460&v=4", "link": "https://github.com/superbil/" },
+    { "name": "Johnny", "icon": "https://raw.githubusercontent.com/iplayground/SessionData/2025/v1/images/personal/logo_johnny.jpg", "link": null }
+  ]
+}

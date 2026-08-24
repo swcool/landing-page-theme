@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="iPlayground 2026 最新消息" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="iPlayground 2026" />
+<meta property="og:title" content="最新消息 · iPlayground 2026" />
+<meta property="og:description" content="iPlayground 2026 最新消息" />
+<meta property="og:url" content="https://gztin.github.io/iPlayground/news.html?id=0" />
+<meta property="og:image" content="https://gztin.github.io/iPlayground/img/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="最新消息 · iPlayground 2026" />
+<meta name="twitter:description" content="iPlayground 2026 最新消息" />
+<meta name="twitter:image" content="https://gztin.github.io/iPlayground/img/logo.png" />
+<title>最新消息 · iPlayground 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Michroma&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="env.js"></script>
+
+  <link rel="stylesheet" href="css/shared.css?v=20260510-trust-bar-glass">
+  <link rel="stylesheet" href="css/news.css?v=20260504-news-only">
+  <link rel="stylesheet" href="css/fab.css?v=20260504-news-only">
+</head>
+<body>
+
+<!-- Trust bar — Apple Let's Vision 2026 community calendar listing -->
+<a
+  class="trust-bar"
+  href="#"
+  data-link="apple_event_calendar"
+  target="_blank"
+  rel="noopener"
+  aria-label="Trusted by Apple — featured on Apple's developer community calendar"
+>
+  <span class="trust-bar-mark" aria-hidden="true">
+    <svg viewBox="0 0 12 12" width="11" height="11" focusable="false" aria-hidden="true">
+      <path d="M6 0 L7.05 4.95 L12 6 L7.05 7.05 L6 12 L4.95 7.05 L0 6 L4.95 4.95 Z" fill="currentColor"/>
+    </svg>
+  </span>
+  <span class="trust-bar-label" data-i18n="trust_bar_label">Trusted by Apple</span>
+  <span class="trust-bar-mark" aria-hidden="true">
+    <svg viewBox="0 0 12 12" width="11" height="11" focusable="false" aria-hidden="true">
+      <path d="M6 0 L7.05 4.95 L12 6 L7.05 7.05 L6 12 L4.95 7.05 L0 6 L4.95 4.95 Z" fill="currentColor"/>
+    </svg>
+  </span>
+  <span class="trust-bar-sep" aria-hidden="true">·</span>
+  <span class="trust-bar-desc" data-i18n="trust_bar_desc">iPlayground 2026 已收錄於蘋果開發者社群活動日曆</span>
+</a>
+
+<!-- Nav -->
+<nav class="top">
+  <div class="wrap row" style="grid-template-columns: 1fr auto !important;">
+    <a class="brand" href="index.html">
+      <img src="img/svg/logo_header_light.svg" alt="iPlayground 2026" class="nav-logo nav-logo--light">
+      <img src="img/svg/logo_header_dark.svg" alt="iPlayground 2026" class="nav-logo nav-logo--dark">
+    </a>
+    <div class="nav-right">
+      <!-- Lang toggle -->
+      <div class="lang-switch" id="langSwitch">
+        <button data-lang="zh">中</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a class="home-icon-link" href="index.html" aria-label="Home" title="Home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V21h14V9.5"></path>
+          <path d="M10 21v-6h4v6"></path>
+        </svg>
+      </a>
+      <a class="back-link" href="index.html" id="backLink">← 回到主頁</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Content (rendered by JS) -->
+<div id="pageRoot"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-lock">
+          <img src="img/svg/logo_header_dark.svg" alt="iPlayground" class="footer-logo footer-logo--light" style="height:32px;width:auto;">
+          <img src="img/svg/logo_header_light.svg" alt="iPlayground" class="footer-logo footer-logo--dark" style="height:32px;width:auto;">
+        </div>
+        <p class="footer-tagline" id="footerTagline"></p>
+        <a class="footer-cta-link" href="#" data-link="linkedin_event" target="_blank" rel="noopener">
+          <img src="img/svg/media/linkedin.svg" alt="" aria-hidden="true" width="16" height="16">
+          <span data-i18n="footer_join_linkedin">Join on LinkedIn</span>
+        </a>
+      </div>
+      <div class="footer-event-links">
+        <h4 data-i18n="footer_event">活動</h4>
+        <ul>
+          <li><a href="index.html#news" data-i18n="footer_news">最新消息</a></li>
+          <li><a href="index.html#about" data-i18n="nav_about">活動資訊</a></li>
+          <li><a href="index.html#agenda" data-i18n="nav_agenda">議程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer_community">社群</h4>
+        <ul>
+          <li><a href="#" data-link="social_discord" target="_blank" rel="noopener">Discord</a></li>
+          <li><a href="#" data-link="social_facebook" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#" data-link="social_twitter" target="_blank" rel="noopener">Twitter / X</a></li>
+          <li><a href="#" data-link="social_youtube" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="#" data-link="social_instagram" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" data-link="social_linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="#" data-link="podcast_spotify" target="_blank" rel="noopener">Spotify</a></li>
+          <li><a href="#" data-link="podcast_youtube" target="_blank" rel="noopener">Youtube Podcast</a></li>
+          <li><a href="#" data-link="podcast_apple" target="_blank" rel="noopener">Apple Podcasts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer_contact">聯絡</h4>
+        <ul>
+          <li><a href="#" data-link="contact_support" data-i18n="footer_support">一般支援</a></li>
+          <li><a href="#" data-link="contact_sponsor" data-i18n="footer_sponsor">贊助合作</a></li>
+          <li><a href="#" data-link="coc" target="_blank" rel="noopener" data-i18n="footer_coc">行為準則</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer_previous_years">歷年活動</h4>
+        <ul>
+          <li><a href="#" data-link="iplayground_2025" target="_blank" rel="noopener">iPlayground 2025</a></li>
+          <li><a href="#" data-link="iplayground_2024" target="_blank" rel="noopener">iPlayground 2024</a></li>
+          <li><a href="#" data-link="iplayground_2020" target="_blank" rel="noopener">iPlayground 2020</a></li>
+          <li><a href="#" data-link="iplayground_2019" target="_blank" rel="noopener">iPlayground 2019</a></li>
+          <li><a href="#" data-link="iplayground_2018" target="_blank" rel="noopener">iPlayground 2018</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+    </div>
+    <div style="padding-top:16px;text-align:center;font-family:var(--f-mono);font-size:11px;color:color-mix(in srgb, var(--bg) 35%, transparent);letter-spacing:0.02em;">
+      iPlayground 2026 is organized by Taipei Elite Software Developer Association (77212283). All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== State =====
+let currentLang = "zh";
+let I18N_DATA = {};   // 從 data/iplayground_i18n.json 載入
+const FOOTER_TAGLINE_LOCAL = {
+  zh: "iPlayground 是從 2018 年開始專為蘋果軟體開發者設計的研討會，主題涵蓋 iOS 和 macOS 開發、Swift 和 Objective-C、以及 app 軟體開發與 UI/UX 設計的經驗分享。這個活動由一群資深工程師創辦，目的是彌補台灣在 iOS 開發領域的研討會不足，並為開發者們提供更深入且多樣化的議程。",
+  en: "iPlayground is a conference designed for Apple software developers since 2018, covering iOS and macOS development, Swift and Objective-C, as well as app development and UI/UX design. Founded by a group of senior engineers to fill the gap in iOS-focused conferences in Taiwan."
+};
+const DATA_VERSION = "20260504-sessiondata-develop";
+const DEFAULT_SESSION_DATA_BASE = "https://raw.githubusercontent.com/iplayground/SessionData/2026/v1";
+const SESSION_DATA_BASE = window.IPG_ENV?.baseUrl || DEFAULT_SESSION_DATA_BASE;
+const SESSION_DATA_URLS = {
+  news: `${SESSION_DATA_BASE}/news.json`,
+  newsEn: `${SESSION_DATA_BASE}/news_en.json`,
+  i18n: `data/iplayground_i18n.json`,
+  config: `data/iplayground_config.json`,
+  links: `${SESSION_DATA_BASE}/links.json`,
+};
+function withVersion(url) {
+  return `${url}${url.includes("?") ? "&" : "?"}v=${DATA_VERSION}`;
+}
+async function fetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${response.status} ${url}`);
+  return response.json();
+}
+const NEWS_DATA_URLS = {
+  zh: `${SESSION_DATA_BASE}/news.json`,
+  en: `${SESSION_DATA_BASE}/news_en.json`,
+};
+let NEWS_DATA_BY_LANG = { zh: [], en: [] };
+let NEWS_DATA = [];   // 從 GitHub raw HTTPS 來源載入
+let CONFIG    = {};   // 從 data/iplayground_config.json 載入
+let LINKS     = {};
+
+// ===== i18n helpers =====
+function t(key) {
+  const entry = I18N_DATA[key];
+  if (!entry) return key;
+  if (key === 'footer_tagline') return FOOTER_TAGLINE_LOCAL[currentLang] || FOOTER_TAGLINE_LOCAL.zh;
+  return entry[currentLang] || entry['zh'] || key;
+}
+
+function getVal(obj) {
+  if (typeof obj === 'string') return obj;
+  return obj[currentLang] || obj.zh || "";
+}
+
+function normalizeLang(lang) {
+  return lang === "en" ? "en" : "zh";
+}
+
+function getLangFromUrl() {
+  const lang = new URLSearchParams(window.location.search).get("lang");
+  return lang === "en" || lang === "zh" ? lang : null;
+}
+
+function getSavedLang() {
+  try {
+    const lang = localStorage.getItem("lang");
+    return lang === "en" || lang === "zh" ? lang : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function getBrowserLang() {
+  const langs = navigator.languages || [navigator.language || ""];
+  return langs.some(lang => String(lang).toLowerCase().startsWith("zh")) ? "zh" : "en";
+}
+
+function getInitialLang() {
+  return getLangFromUrl() || getSavedLang() || getBrowserLang();
+}
+
+function shouldPersistInitialLang() {
+  return Boolean(getLangFromUrl() || getSavedLang());
+}
+
+function updateLangUrl(lang) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("lang", normalizeLang(lang));
+  window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+}
+
+function preserveUrlLang(url) {
+  const lang = getLangFromUrl();
+  if (lang) url.searchParams.set("lang", lang);
+  return url;
+}
+
+function applyUserLang(lang) {
+  applyLang(lang);
+  updateLangUrl(lang);
+}
+
+function getContentHtml(content) {
+  return getVal(content).replace(/\\n|\r\n|\r|\n/g, "<br>");
+}
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[ch]));
+}
+
+function applyLinks(links) {
+  if (!links) return;
+  const map = {};
+  Object.entries(links.important || {}).forEach(([key, value]) => { map[key] = value; });
+  Object.entries(links.contact || {}).forEach(([key, value]) => { map[`contact_${key}`] = value; });
+  (links.social || []).forEach(item => { map[`social_${item.id}`] = item.url; });
+
+  // Fallbacks to keep footer contact links valid even when upstream keys are missing.
+  if (!map.contact_support) map.contact_support = "mailto:support@iplayground.io";
+  if (!map.contact_cfp) map.contact_cfp = "mailto:session@iplayground.io";
+  if (!map.contact_sponsor) map.contact_sponsor = "mailto:support@iplayground.io";
+  if (!map.coc) map.coc = "https://github.com/iplayground/code_of_conduct";
+  if (!map.podcast_spotify) map.podcast_spotify = "https://open.spotify.com/show/033B3aK3IHNEc5ugVxxmfP?si=d112f402bba74894";
+  if (!map.podcast_youtube) map.podcast_youtube = "https://www.youtube.com/playlist?list=PLJN8Q2M8xEClcMjIhNGA075-KwTOcFadF";
+  if (!map.podcast_apple) map.podcast_apple = "https://podcasts.apple.com/tw/podcast/iplayground-2026/id6786981157";
+  if (!map.iplayground_2025) map.iplayground_2025 = "https://iplayground.io/2025";
+  if (!map.iplayground_2024) map.iplayground_2024 = "https://iplayground.io/2024";
+  if (!map.iplayground_2020) map.iplayground_2020 = "https://iplayground.io/2020";
+  if (!map.iplayground_2019) map.iplayground_2019 = "https://iplayground.io/2019";
+  if (!map.iplayground_2018) map.iplayground_2018 = "https://iplayground.io/2018";
+  if (!map.social_linkedin) map.social_linkedin = "https://www.linkedin.com/company/iplayground/?viewAsMember=true";
+  if (!map.linkedin_event) map.linkedin_event = "https://www.linkedin.com/events/7480204153466667008/?viewAsMember=true";
+
+  document.querySelectorAll("[data-link]").forEach(el => {
+    const url = map[el.dataset.link];
+    if (url) el.href = url;
+  });
+}
+
+function normalizeButtons(buttons) {
+  if (!buttons) return [];
+  if (Array.isArray(buttons)) return buttons;
+  if (Array.isArray(buttons[currentLang])) return buttons[currentLang];
+  if (buttons.url || buttons.href || buttons.link) return [buttons];
+  return [];
+}
+
+function renderArticleButtons(buttons) {
+  const links = normalizeButtons(buttons).map(button => {
+    if (!button || typeof button !== "object") return "";
+    const label = getVal(button.label || button.title || button.text || button.name || button.content || "");
+    const url = button.url || button.href || button.link || "";
+    if (!label || !url) return "";
+    return `<a class="article-cta" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
+  }).filter(Boolean);
+
+  if (!links.length) return "";
+  return `<div class="article-actions">${links.join("")}</div>`;
+}
+
+function setMeta(name, value, attr = "property") {
+  const selector = attr === "name" ? `meta[name="${name}"]` : `meta[property="${name}"]`;
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute("content", value);
+}
+
+function articleUrl(id) {
+  return new URL(`news.html?id=${id}`, window.location.href).href;
+}
+
+function bindShareButtons() {
+  document.querySelectorAll("[data-copy-share]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const url = btn.dataset.copyShare;
+      const original = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(url);
+        btn.textContent = currentLang === "en" ? "Copied" : "已複製";
+      } catch (e) {
+        window.prompt(currentLang === "en" ? "Copy this link" : "請複製此連結", url);
+      }
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  });
+}
+
+function plainTextFromHtml(html) {
+  const div = document.createElement("div");
+  div.innerHTML = html || "";
+  return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
+}
+
+function articleDescription(article) {
+  const text = plainTextFromHtml(getContentHtml(article?.content || ""));
+  if (!text) return currentLang === "en" ? "Latest news from iPlayground 2026." : "iPlayground 2026 最新消息";
+  return text.length > 140 ? `${text.slice(0, 140)}…` : text;
+}
+
+function updateArticleMeta(id, title, article) {
+  const url = articleUrl(id);
+  const desc = articleDescription(article);
+  setMeta("description", desc, "name");
+  setMeta("og:title", title);
+  setMeta("og:description", desc);
+  setMeta("og:url", url);
+  setMeta("twitter:title", title, "name");
+  setMeta("twitter:description", desc, "name");
+}
+
+// ===== Appearance =====
+const mql = window.matchMedia("(prefers-color-scheme: dark)");
+function resolveMode(pref) {
+  return "dark";
+}
+function applyAppearance(pref) {
+  document.documentElement.dataset.mode = resolveMode(pref);
+  if (typeof syncFabMode === "function") syncFabMode(pref);
+  try { localStorage.setItem("appearance", pref); } catch(e) {}
+}
+mql.addEventListener("change", () => {});
+
+// ===== i18n apply =====
+function applyLang(lang, options = {}) {
+  const l = normalizeLang(lang);
+  const persist = options.persist !== false;
+  currentLang = l;
+  NEWS_DATA = NEWS_DATA_BY_LANG[l] || NEWS_DATA_BY_LANG.zh || [];
+  document.documentElement.lang = l === "zh" ? "zh-Hant" : "en";
+  document.querySelectorAll("#langSwitch button").forEach(b =>
+    b.classList.toggle("active", b.dataset.lang === l)
+  );
+  document.getElementById("backLink").textContent = t("news_back");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  const footerTagline = document.getElementById("footerTagline");
+  if (footerTagline) footerTagline.textContent = t("footer_tagline");
+  if (typeof syncFabLang === "function") syncFabLang(l);
+  if (persist) {
+    try { localStorage.setItem("lang", l); } catch(e) {}
+  }
+  renderPage();
+}
+document.getElementById("langSwitch").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-lang]");
+  if (btn) applyUserLang(btn.dataset.lang);
+});
+
+// ===== Routing & Render =====
+function renderPage() {
+  const params = new URLSearchParams(window.location.search);
+  const root = document.getElementById("pageRoot");
+  const idParam = params.get("id");
+
+  if (idParam === null) {
+    document.title = `${t("news_all_news")} · iPlayground 2026`;
+    root.innerHTML = `
+      <div class="wrap">
+        <div class="listing-header">
+          <h1>${t("news_all_news")}</h1>
+          <p>${t("news_all_news_sub")}</p>
+        </div>
+        <div class="listing-grid">
+          ${NEWS_DATA.map((n, i) => `
+            <a class="listing-row" href="news.html?id=${i}">
+              <div class="l-date">${n.date}</div>
+              <div class="l-title">${getVal(n.title)}</div>
+              <div class="l-arrow">→</div>
+            </a>
+          `).join("")}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const id = parseInt(idParam, 10);
+  if (isNaN(id) || id < 0 || id >= NEWS_DATA.length) {
+    root.innerHTML = `<div class="msg">${t("news_not_found")}<br><a href="index.html" style="color:var(--accent);">${t("news_back_home")}</a></div>`;
+    return;
+  }
+
+  const n = NEWS_DATA[id];
+  const titleStr = getVal(n.title);
+  updateArticleMeta(id, titleStr, n);
+  document.title = `${titleStr} · iPlayground 2026`;
+
+  const sidebar = NEWS_DATA.map((item, i) => `
+    <a class="sidebar-item ${i === id ? 'active' : ''}" href="news.html?id=${i}">
+      <div class="s-date">${item.date}</div>
+      <div class="s-title">${getVal(item.title)}</div>
+    </a>
+  `).join("");
+
+  const options = NEWS_DATA.map((item, i) =>
+    `<option value="${i}" ${i === id ? 'selected' : ''}>${item.date}　${getVal(item.title)}</option>`
+  ).join("");
+
+  root.innerHTML = `
+    <div class="mobile-picker" id="mobilePicker">
+      <label>${t("news_mobile_label")}</label>
+      <select id="newsSelect">${options}</select>
+    </div>
+    <div class="news-page-layout">
+      <aside class="news-sidebar">
+        <div class="sidebar-heading">${t("news_sidebar_heading")}</div>
+        ${sidebar}
+      </aside>
+      <main class="news-main">
+        <header class="article-header" id="artHeader">
+          <div class="article-date">${n.date}</div>
+          <h1 class="article-title">${titleStr}</h1>
+        </header>
+        <article class="article-body" id="artBody">
+          ${getContentHtml(n.content)}
+          ${renderArticleButtons(n.buttons)}
+        </article>
+      </main>
+    </div>
+  `;
+  bindShareButtons();
+
+  document.querySelectorAll(".sidebar-item").forEach(link => {
+    link.addEventListener("click", (event) => {
+      const target = new URL(link.href, window.location.href);
+      preserveUrlLang(target);
+      event.preventDefault();
+      history.pushState(null, "", target.pathname + target.search);
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      renderPage();
+    });
+  });
+
+  const sel = document.getElementById("newsSelect");
+  if (sel) {
+    sel.addEventListener("change", function() {
+      const newId = parseInt(this.value, 10);
+      const item = NEWS_DATA[newId];
+      const iTitle = getVal(item.title);
+      document.getElementById("artHeader").innerHTML = `
+        <div class="article-date">${item.date}</div>
+        <h1 class="article-title">${iTitle}</h1>
+      `;
+      document.getElementById("artBody").innerHTML = `
+        ${getContentHtml(item.content)}
+        ${renderArticleButtons(item.buttons)}
+      `;
+      document.title = `${iTitle} · iPlayground 2026`;
+      updateArticleMeta(newId, iTitle, item);
+      bindShareButtons();
+      const url = preserveUrlLang(new URL("news.html", window.location.href));
+      url.searchParams.set("id", String(newId));
+      history.replaceState(null, "", `${url.pathname}${url.search}`);
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    });
+  }
+}
+
+// ===== Init — 並行載入所有資料後初始化 =====
+const savedLang = getInitialLang();
+const persistInitialLang = shouldPersistInitialLang();
+const savedAppearance = "dark";
+const savedHue = (() => { try { return localStorage.getItem("hue"); } catch(e) { return null; } })() || 230;
+document.documentElement.style.setProperty("--hue", savedHue);
+applyAppearance(savedAppearance);
+
+Promise.all([
+  fetchJson(withVersion(SESSION_DATA_URLS.i18n)).catch(() => ({})),
+  fetchJson(withVersion(NEWS_DATA_URLS.zh)),
+  fetchJson(withVersion(NEWS_DATA_URLS.en)),
+  fetchJson(withVersion(SESSION_DATA_URLS.config)).catch(() => ({})),
+  fetchJson(withVersion(SESSION_DATA_URLS.links)).catch(() => ({})),
+]).then(([i18n, newsZh, newsEn, config, links]) => {
+  I18N_DATA = i18n;
+  NEWS_DATA_BY_LANG = { zh: newsZh, en: newsEn };
+  CONFIG     = config;
+  LINKS      = links;
+  applyLinks(LINKS);
+  applyLang(savedLang, { persist: persistInitialLang });
+}).catch(e => {
+  console.warn("遠端資料載入失敗", e);
+  NEWS_DATA_BY_LANG = { zh: [], en: [] };
+  applyLang(savedLang, { persist: persistInitialLang });
+});
+</script>
+
+<!-- Floating Action Buttons -->
+<div class="fab-group" id="fabGroup">
+  <a class="fab" href="index.html" aria-label="Back to home" title="Back to home">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10.5L12 3l9 7.5"></path>
+      <path d="M5 9.5V21h14V9.5"></path>
+      <path d="M10 21v-6h4v6"></path>
+    </svg>
+  </a>
+  <button class="fab" id="fabMode" aria-label="Toggle appearance" hidden>
+    <svg class="fab-icon fab-icon--auto" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18"/></svg>
+    <svg class="fab-icon fab-icon--light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <svg class="fab-icon fab-icon--dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+  <button class="fab fab--lang" id="fabLang" aria-label="Switch language to English" title="Switch language to English">
+    <svg class="fab-lang-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M2 12h20"></path>
+      <path d="M12 2a15.3 15.3 0 0 1 0 20"></path>
+      <path d="M12 2a15.3 15.3 0 0 0 0 20"></path>
+    </svg>
+    <span class="fab-lang-label">English</span>
+  </button>
+  <button class="fab fab--top" id="fabTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<script>
+const modeOrder = ["auto", "light", "dark"];
+const fabMode = document.getElementById("fabMode");
+const fabLang = document.getElementById("fabLang");
+const fabTop  = document.getElementById("fabTop");
+const fabGroup = document.getElementById("fabGroup");
+
+function syncFabMode(pref) {
+  if (fabGroup) fabGroup.dataset.fabMode = pref;
+}
+
+function syncFabLang(lang) {
+  const targetLabel = lang === "zh" ? "English" : "中文";
+  const actionLabel = lang === "zh" ? "Switch language to English" : "Switch language to Chinese";
+  const label = fabLang?.querySelector(".fab-lang-label");
+  if (label) label.textContent = targetLabel;
+  fabLang?.setAttribute("aria-label", actionLabel);
+  fabLang?.setAttribute("title", actionLabel);
+}
+
+fabMode?.addEventListener("click", () => {
+  const cur = (() => { try { return localStorage.getItem("appearance"); } catch(e) { return "auto"; } })() || "auto";
+  const next = modeOrder[(modeOrder.indexOf(cur) + 1) % modeOrder.length];
+  applyAppearance(next);
+  syncFabMode(next);
+});
+
+fabLang?.addEventListener("click", () => {
+  applyUserLang(currentLang === "zh" ? "en" : "zh");
+});
+
+fabTop?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+window.addEventListener("scroll", () => {
+  fabTop?.classList.toggle("visible", window.scrollY > 300);
+}, { passive: true });
+
+syncFabMode((() => { try { return localStorage.getItem("appearance"); } catch(e) { return null; } })() || "auto");
+syncFabLang(currentLang);
+</script>
+</body>
+</html>

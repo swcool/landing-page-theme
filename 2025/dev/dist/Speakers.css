@@ -1,0 +1,82 @@
+.section-speakers {
+  position: relative;
+  background-image: url("./assets/background_speakers.png");
+  background-position: cover;
+  background-repeat: no-repeat;
+  margin-bottom: 15rem;
+  padding: 0;
+}
+
+.speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1200px;
+  gap: 24px;
+  padding: 24px 0;
+  margin: 0 auto;
+}
+
+.section-speakers .card-photo-wrapper {
+  position: relative;
+  aspect-ratio: 249/190;
+  width: 100%;
+  overflow: hidden;
+}
+
+.section-speakers .card-info {
+  margin-top: 0.2rem;
+  height: 198px;
+}
+
+.section-speakers .card-info h4 {
+  margin: 0;
+  font-size: 18pt;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 40pt;
+  color: #FF6B3E;
+}
+
+.section-speakers .card-info p {
+  font-size: 15pt;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.section-speakers .corner-logo {
+  position: absolute;
+  padding: 0.5rem;
+  top: 0.5rem;
+  left: auto;
+  right: 0.5rem;
+  height: 1rem;
+  width: 1rem;
+  z-index: 2;
+  color: #FFD874;
+  background-color: rgba(17, 17, 17, 0.5);
+}
+
+@media (max-width: 1279px) {
+  .speakers-grid {
+    grid-template-columns: repeat(2, 1fr);
+    margin-left: 9rem;
+    margin-right: 9rem;
+  }
+}
+@media (max-width: 768px) {
+  .section-speakers {
+    margin-bottom: 10rem;
+    margin: 20px;
+  }
+  .speakers-grid {
+    grid-template-columns: repeat(1, 1fr);
+    margin-left: 0rem;
+    margin-right: 0rem;
+  }
+}
+
+/*# sourceMappingURL=Speakers.css.map */

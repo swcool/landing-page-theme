@@ -1,0 +1,24 @@
+{
+  "files": {
+    "main.css": "/2024/static/css/main.810e3cf2.css",
+    "main.js": "/2024/static/js/main.1d26d0e8.js",
+    "static/media/2020.JPG": "/2024/static/media/2020.a3195db1aa84e4116783.JPG",
+    "static/media/2019Day2.JPG": "/2024/static/media/2019Day2.e4f0da8a32070e93908e.JPG",
+    "static/media/2019Day1.JPG": "/2024/static/media/2019Day1.4397e457e4421afd25d6.JPG",
+    "static/media/logo_2024.png": "/2024/static/media/logo_2024.b70402ac4f807a735eed.png",
+    "static/media/logo_cocoaheads_taipei.png": "/2024/static/media/logo_cocoaheads_taipei.b11b6b924f12f6051466.png",
+    "static/media/iplayground_logo_diamond.png": "/2024/static/media/iplayground_logo_diamond.140ea14a92d2f2e882f1.png",
+    "static/media/iplayground_logo_ball.png": "/2024/static/media/iplayground_logo_ball.741444333198d03a4cad.png",
+    "static/media/IPGman.png": "/2024/static/media/IPGman.9d3842613911735f0b7e.png",
+    "static/media/iplayground_logo_stairs.png": "/2024/static/media/iplayground_logo_stairs.2a9d01e7f78f7aaaf4d7.png",
+    "static/media/logo_twdc.png": "/2024/static/media/logo_twdc.f143b82d82867fa7c378.png",
+    "static/media/logo_swift_girls.png": "/2024/static/media/logo_swift_girls.ecfc7d1f7ff3b85e4a65.png",
+    "index.html": "/2024/index.html",
+    "main.810e3cf2.css.map": "/2024/static/css/main.810e3cf2.css.map",
+    "main.1d26d0e8.js.map": "/2024/static/js/main.1d26d0e8.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.810e3cf2.css",
+    "static/js/main.1d26d0e8.js"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "tickets": [
+    {
+      "id": "general",
+      "tier": { "zh": "一般票種", "en": "General" },
+      "subtitle": { "zh": "正式票", "en": "Regular pass" },
+      "price": { "amount": 4000, "displayZh": "NT$4,000", "displayEn": "NT$4,000" },
+      "perks": {
+        "zh": ["完整議程通行", "場內網路與茶點"],
+        "en": ["Includes early bird benefits", "Full agenda access", "Wi-Fi & refreshments"]
+      },
+      "cta": { "zh": "前往購票", "en": "Buy ticket" },
+      "ctaUrl": "https://iplayground.kktix.cc/events/2026",
+      "highlight": false,
+      "patron": false
+    },
+    {
+      "id": "premium",
+      "tier": { "zh": "尊享票", "en": "Premium" },
+      "subtitle": { "zh": "完整體驗", "en": "Full experience" },
+      "price": { "amount": 6666, "displayZh": "NT$6,666", "displayEn": "NT$6,666" },
+      "perks": {
+        "zh": ["包含一般票所有權益", "完整議程通行", "所有周邊", "Workshop 保證名額", " Workshop 優先通行券"],
+        "en": ["Includes standard benefits", "Full agenda access", "All swag", "Priority workshop sign-up", "Priority workshop entry"]
+      },
+      "cta": { "zh": "前往購票", "en": "Buy ticket" },
+      "ctaUrl": "https://iplayground.kktix.cc/events/2026",
+      "highlight": false,
+      "patron": false
+    },
+    {
+      "id": "patron",
+      "tier": { "zh": "個人贊助票", "en": "Individual Sponsor" },
+      "subtitle": { "zh": "支持社群", "en": "Support the community" },
+      "price": { "amount": 8888, "displayZh": "NT$8,888", "displayEn": "NT$8,888" },
+      "badge": { "zh": "贊助", "en": "PATRON" },
+      "perks": {
+        "zh": ["包含尊享票所有權益", "完整議程通行", "所有周邊", "Workshop 保證名額", " Workshop 優先通行券", "個人贊助專區曝光"],
+        "en": ["Includes premium benefits", "Full agenda access", "All swag", "Priority workshop sign-up", "Priority workshop entry", "Patron-section credit & exposure"]
+      },
+      "cta": { "zh": "成為贊助者", "en": "Become a patron" },
+      "ctaUrl": "https://iplayground.kktix.cc/events/2026",
+      "highlight": false,
+      "patron": true
+    }
+  ]
+}

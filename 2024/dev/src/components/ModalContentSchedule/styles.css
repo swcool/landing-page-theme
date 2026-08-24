@@ -1,0 +1,126 @@
+@charset "UTF-8";
+/* Color
+ * ======================================================================== */
+/* Media queries
+ * ======================================================================== */
+.modal-speaker-detail-speaker {
+  display: flex;
+  flex-direction: column; }
+
+.modal-speaker-detail-container {
+  display: flex;
+  margin: 20px; }
+
+.modal-content-schedule_details {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 36px; }
+
+.modal-content-schedule {
+  position: relative;
+  padding: 30px;
+  padding-top: 50px;
+  border-radius: 16px; }
+  @media (prefers-color-scheme: dark) {
+    .modal-content-schedule {
+      background-color: #202020ef;
+      color: #e6e6e6; } }
+  @media (prefers-color-scheme: light) {
+    .modal-content-schedule {
+      background-color: #fff;
+      color: #000; } }
+  .modal-content-schedule .modal-content-schedule__topic {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 44.8px; }
+  .modal-content-schedule .modal-content-schedule__presenter {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 26.74px;
+    margin-left: 20px; }
+  .modal-content-schedule .modal-content-schedule__presenter-description {
+    color: gray;
+    font-size: 0.8em; }
+  .modal-content-schedule .modal_tag {
+    vertical-align: middle;
+    margin: 4px 0;
+    color: #666666; }
+  .modal-content-schedule .modal_tag_image {
+    width: 32px;
+    height: 32px;
+    margin-right: 6px; }
+  .modal-content-schedule .modal-content-speakers__img {
+    width: 64px; }
+  .modal-content-schedule .modal-content-schedule_subtitle {
+    padding-top: 1em;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 36px; }
+  .modal-content-schedule .modal-content-speakers_sns {
+    margin-top: 1em;
+    color: dodgerblue; }
+  .modal-content-schedule .modal-content-schedule__close-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+    opacity: 0.3;
+    cursor: pointer; }
+    @media (prefers-color-scheme: dark) {
+      .modal-content-schedule .modal-content-schedule__close-btn {
+        color: #fff; } }
+    @media (prefers-color-scheme: light) {
+      .modal-content-schedule .modal-content-schedule__close-btn {
+        color: #011432; } }
+    .modal-content-schedule .modal-content-schedule__close-btn:hover {
+      opacity: 1; }
+    .modal-content-schedule .modal-content-schedule__close-btn::before, .modal-content-schedule .modal-content-schedule__close-btn::after {
+      position: absolute;
+      left: 15px;
+      content: " ";
+      height: 33px;
+      width: 2px; }
+      @media (prefers-color-scheme: dark) {
+        .modal-content-schedule .modal-content-schedule__close-btn::before, .modal-content-schedule .modal-content-schedule__close-btn::after {
+          background-color: #fff; } }
+      @media (prefers-color-scheme: light) {
+        .modal-content-schedule .modal-content-schedule__close-btn::before, .modal-content-schedule .modal-content-schedule__close-btn::after {
+          background-color: #011432; } }
+    .modal-content-schedule .modal-content-schedule__close-btn::before {
+      transform: rotate(45deg); }
+    .modal-content-schedule .modal-content-schedule__close-btn::after {
+      transform: rotate(-45deg); }
+  .modal-content-schedule .bottom-content {
+    flex: 1; }
+  .modal-content-schedule .other_links_computer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-left: auto;
+    margin-top: 5em;
+    display: none; }
+    @media screen and (min-width: 576px) {
+      .modal-content-schedule .other_links_computer {
+        display: block; } }
+    .modal-content-schedule .other_links_computer a {
+      display: block; }
+  .modal-content-schedule .other_links_phone {
+    display: block; }
+    .modal-content-schedule .other_links_phone a {
+      display: block;
+      text-align: right; }
+    @media screen and (min-width: 576px) {
+      .modal-content-schedule .other_links_phone {
+        display: none; } }
+  .modal-content-schedule .iconLinks {
+    color: #000;
+    /* 深色模式：白色系 */ }
+    .modal-content-schedule .iconLinks a {
+      color: #000; }
+    @media (prefers-color-scheme: dark) {
+      .modal-content-schedule .iconLinks {
+        color: #fff; }
+        .modal-content-schedule .iconLinks a {
+          color: #fff; } }

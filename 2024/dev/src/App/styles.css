@@ -1,0 +1,491 @@
+@charset "UTF-8";
+/* Color
+ * ======================================================================== */
+/* Media queries
+ * ======================================================================== */
+:root, ::after, ::before, ::backdrop {
+  --native-dark-visited-link-color: #fff; }
+
+html {
+  font-family: -apple-system, Helvetica, Arial, sans-serif; }
+
+.schedule_row {
+  margin: 1em 0 1em 0; }
+
+.schedule_rest_container {
+  text-align: left;
+  font-size: 1.8em; }
+  @media screen and (min-width: 768px) {
+    .schedule_rest_container {
+      font-size: calc(1.4em + 0.6vw); } }
+  @media screen and (min-width: 1200px) {
+    .schedule_rest_container {
+      font-size: 2em; } }
+
+.font_801 {
+  text-align: left;
+  font-size: 1.8em;
+  font-weight: 700;
+  line-height: 44.8px; }
+  @media screen and (min-width: 768px) {
+    .font_801 {
+      font-size: calc(1.4em + 0.6vw); } }
+  @media screen and (min-width: 1200px) {
+    .font_801 {
+      font-size: 2em; } }
+  @media (prefers-color-scheme: light) {
+    .font_801 {
+      background: linear-gradient(90.17deg, #FF0A6C 3.18%, #2D27FF 93.49%);
+      -webkit-background-clip: text;
+      /* 只將背景裁剪到文字部分 */
+      -webkit-text-fill-color: transparent;
+      /* 將文字填充顏色設置為透明，這樣背景才顯示出來 */ } }
+  @media (prefers-color-scheme: dark) {
+    .font_801 {
+      background: linear-gradient(90.17deg, #ffabcd 3.18%, #aaa7ff 93.49%);
+      -webkit-background-clip: text;
+      /* 只將背景裁剪到文字部分 */
+      -webkit-text-fill-color: transparent;
+      /* 將文字填充顏色設置為透明，這樣背景才顯示出來 */ } }
+  @media print {
+    .font_801 {
+      color: #000;
+      background: unset;
+      -webkit-background-clip: unset;
+      -webkit-text-fill-color: unset; } }
+
+.font_802 {
+  text-align: center;
+  color: #ef5fa7ef; }
+
+.font_1002 {
+  text-align: center;
+  color: #f8ba00ef; }
+
+.app-fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; }
+
+.logo-container-fullscreen {
+  background-color: #011432;
+  margin-left: 0;
+  margin-right: 0; }
+  .logo-container-fullscreen .logo-container {
+    position: relative;
+    text-align: center;
+    display: flex;
+    flex-direction: column; }
+    @media screen and (max-width: 680px) {
+      .logo-container-fullscreen .logo-container {
+        margin-top: 64px;
+        padding-bottom: 1em; } }
+  .logo-container-fullscreen .logo {
+    width: 100%;
+    height: auto; }
+  .logo-container-fullscreen .text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center; }
+  .logo-container-fullscreen .main-title {
+    display: inline-flex;
+    font-size: 4vw;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-bottom: 0.5em; }
+  .logo-container-fullscreen .icon-text {
+    display: block;
+    align-items: center;
+    font-size: 2vw;
+    white-space: nowrap;
+    margin-top: 0.5em; }
+  .logo-container-fullscreen .icon-text i {
+    margin-right: 0.5em; }
+  .logo-container-fullscreen .logo-container-fullscreen-mask {
+    height: 0;
+    border-style: solid;
+    border-width: 0 0 20vmin 100vw;
+    border-color: transparent transparent #ffffff transparent; }
+  .logo-container-fullscreen .logo-container-fullscreen-mask-container {
+    position: relative; }
+  .logo-container-fullscreen .logo-container-fullscreen-mask-2-container {
+    position: absolute;
+    bottom: 0;
+    justify-content: end;
+    align-items: end; }
+    .logo-container-fullscreen .logo-container-fullscreen-mask-2-container .logo-container-fullscreen-mask-2-top {
+      height: 0;
+      border-style: solid;
+      border-width: 0 0 12vmin 100vw;
+      border-color: transparent transparent #ffffff33 transparent; }
+    .logo-container-fullscreen .logo-container-fullscreen-mask-2-container .logo-container-fullscreen-mask-2-bottom {
+      background: #ffffff33;
+      height: 5vmin; }
+  .logo-container-fullscreen .logo-info {
+    margin-right: 7pt;
+    margin-block-start: 0px;
+    font-size: 5vmin;
+    line-height: 10vmin;
+    text-align: right;
+    font-weight: 500;
+    color: #ffffff;
+    text-shadow: 3px 3px black; }
+    .logo-container-fullscreen .logo-info i {
+      padding-right: 4pt; }
+  @media screen and (min-width: 680px) {
+    .logo-container-fullscreen .app__container .section_action_container {
+      padding: 16px 0; }
+    .logo-container-fullscreen .logo-container {
+      padding-top: 96px; }
+    .logo-container-fullscreen .logo-info {
+      text-shadow: 0.5px 0.5px black; } }
+
+.app__container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 30pt; }
+  .app__container .app__submit {
+    display: block;
+    margin: 5rem 0;
+    padding: 1.25rem;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 3px;
+    color: white;
+    background-color: tomato; }
+  .app__container .app__schedule-tab {
+    margin-bottom: 1rem; }
+    .app__container .app__schedule-tab .app__schedule-tab__btn {
+      font-weight: bold;
+      font-size: 18pt;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5em;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      border: 1px solid #ef5fa7;
+      outline: none;
+      color: #ef5fa7;
+      background-color: #ffffff66; }
+    .app__container .app__schedule-tab .app__schedule-tab__btn--selected {
+      color: #ef5fa7;
+      background-color: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(0, 0, 0, 0.75); }
+  .app__container .schedule_container {
+    padding: 1em 0;
+    border-radius: 6px; }
+    .app__container .schedule_container ul {
+      padding: 0; }
+    .app__container .schedule_container li {
+      display: flex;
+      width: 100%; }
+    .app__container .schedule_container .schedule_block {
+      width: 100%; }
+    .app__container .schedule_container .schedule_room_container {
+      width: 100%;
+      display: none; }
+    .app__container .schedule_container .room_lable {
+      text-align: center;
+      color: #ffffff;
+      padding: 0.5em;
+      border-radius: 6px;
+      font-size: 16px; }
+    .app__container .schedule_container .schedule_room_lable {
+      margin: 0.5em 1em;
+      font-weight: 300; }
+    .app__container .schedule_container .room_101 {
+      background-color: #517cffef; }
+    .app__container .schedule_container .room_102 {
+      background-color: #ef5fa7ef; }
+    .app__container .schedule_container .room_103 {
+      background-color: #f8ba00ef; }
+    .app__container .schedule_container .workshop_day {
+      text-align: center;
+      height: 40px;
+      font-size: 1.25em;
+      font-weight: bold;
+      color: #444444;
+      padding-left: 2em;
+      padding-top: 1em; }
+    @media screen and (min-width: 768px) {
+      .app__container .schedule_container .schedule_room_container {
+        display: flex; }
+      .app__container .schedule_container .schedule_block {
+        width: 33%;
+        display: inline-block; } }
+  .app__container .schedule_container_ipgman {
+    position: relative;
+    /* 或者使用 absolute，具體取決於需要 */
+    right: 0;
+    /* 固定在右側 */
+    top: -180px;
+    /* 固定在屏幕的 50% 高度 */
+    float: right;
+    display: none; }
+    @media screen and (min-width: 768px) {
+      .app__container .schedule_container_ipgman {
+        display: block; } }
+  .app__container .app__table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(240, 187, 64, 0.33); }
+    .app__container .app__table,
+    .app__container .app__table th,
+    .app__container .app__table td {
+      border: 1px solid white; }
+    .app__container .app__table th,
+    .app__container .app__table td {
+      padding: 0.5rem; }
+    .app__container .app__table th {
+      border-bottom-width: 3px; }
+  .app__container .app__sponsor-gold-container {
+    text-align: center; }
+    .app__container .app__sponsor-gold-container .app__sponsor {
+      width: 100%; }
+    .app__container .app__sponsor-gold-container a {
+      width: 100%; }
+    .app__container .app__sponsor-gold-container .app__sponsor-gold {
+      max-width: 50%; }
+  .app__container .app__speaker {
+    text-align: center;
+    cursor: pointer;
+    vertical-align: top; }
+    .app__container .app__speaker .app__speaker-img {
+      width: 60%;
+      max-width: 275px;
+      margin-top: 2rem; }
+    .app__container .app__speaker .app__speaker-square-img {
+      width: 90%;
+      max-width: 800px;
+      margin-top: 2rem;
+      border-radius: 5%; }
+    .app__container .app__speaker .app__speaker-name {
+      font-size: 1.35rem;
+      margin-bottom: 0;
+      padding: 0.5rem 0;
+      margin: 0 15%;
+      border-radius: 8px; }
+    .app__container .app__speaker .app__speaker-position {
+      margin-top: 0;
+      padding-left: 1.2rem;
+      padding-right: 1.2rem; }
+      @media (prefers-color-scheme: dark) {
+        .app__container .app__speaker .app__speaker-position {
+          color: #dbdbdbef; } }
+      @media (prefers-color-scheme: light) {
+        .app__container .app__speaker .app__speaker-position {
+          color: #191919CC; } }
+  .app__container .app__sponsor {
+    text-align: center; }
+    .app__container .app__sponsor .app__CoOrganisers-logo {
+      width: 80%;
+      max-width: 325px;
+      margin-top: 2rem; }
+    .app__container .app__sponsor .app__sponsor-logo {
+      width: 70%;
+      max-width: 250px;
+      margin-top: 2rem; }
+    .app__container .app__sponsor .app__sponsor-gold {
+      width: 200%;
+      max-width: 325px;
+      margin-top: 2rem; }
+    @media (prefers-color-scheme: dark) {
+      .app__container .app__sponsor .app__sponsor-degree {
+        color: #dbdbdbef; } }
+    @media (prefers-color-scheme: light) {
+      .app__container .app__sponsor .app__sponsor-degree {
+        color: #191919CC; } }
+  .app__container .app__section {
+    padding: 2rem 0; }
+    .app__container .app__section p {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 28px; }
+      @media (prefers-color-scheme: dark) {
+        .app__container .app__section p {
+          color: white;
+          text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25); } }
+      @media (prefers-color-scheme: light) {
+        .app__container .app__section p {
+          color: black; } }
+  .app__container .main_section {
+    position: relative; }
+  .app__container .sub_section {
+    padding-top: 120px; }
+  .app__container .main_section_logo {
+    position: absolute;
+    width: 75vmin;
+    min-width: 360px;
+    left: -25vmin;
+    z-index: -1; }
+  .app__container .main_section_container {
+    padding: 2rem 2rem;
+    min-height: 360px; }
+    @media print {
+      .app__container .main_section_container {
+        padding: 0; } }
+    @media (prefers-color-scheme: dark) {
+      .app__container .main_section_container {
+        background-color: #202020ef; } }
+    @media (prefers-color-scheme: light) {
+      .app__container .main_section_container {
+        background-color: #fff; } }
+    .app__container .main_section_container .section_tag {
+      color: #ef5fa7;
+      background-color: rgba(0, 0, 0, 0.75);
+      border-radius: 8px;
+      font-size: 26px;
+      padding: 8px 16px; }
+    .app__container .main_section_container .section_sub_container {
+      padding-left: 2rem; }
+  .app__container .empty_section {
+    margin: 0 -0px 0px 5vw; }
+  .app__container .section_container {
+    padding: 2rem 2rem; }
+    @media print {
+      .app__container .section_container {
+        padding: 0; } }
+    @media (prefers-color-scheme: dark) {
+      .app__container .section_container {
+        background-color: #202020ef; } }
+    @media (prefers-color-scheme: light) {
+      .app__container .section_container {
+        background-color: #fff; } }
+  .app__container .section_content_row_container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; }
+  .app__container .section_center_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; }
+  .app__container .about_content {
+    margin-left: 3rem; }
+  .app__container .app__title {
+    display: flex;
+    flex-wrap: wrap;
+    font-family: "PingFangTC-Ultralight", "STHeitiTC-Ultralight", "STHeitiTC-Light", "Microsoft JhengHei";
+    margin-left: 0.9rem;
+    margin-bottom: 0;
+    text-align: left;
+    padding: 0 0;
+    font-size: 64px;
+    line-height: 80px;
+    font-weight: bold; }
+    @media screen and (min-width: 768px) {
+      .app__container .app__title {
+        margin-bottom: 0;
+        margin-left: 3rem; } }
+    @media print {
+      .app__container .app__title {
+        margin-bottom: 0; } }
+    @media (prefers-color-scheme: dark) {
+      .app__container .app__title {
+        color: #f0f0f0; } }
+    @media (prefers-color-scheme: light) {
+      .app__container .app__title {
+        color: #333333; } }
+    .app__container .app__title .app__title_eng {
+      margin-right: 1rem; }
+    .app__container .app__title .app__title_smaller_eng {
+      font-size: 55px;
+      margin-right: 1rem; }
+  .app__container .app__date {
+    font-size: 50px;
+    font-weight: 500;
+    line-height: 50px;
+    margin-top: 2em;
+    margin-left: 3rem; }
+    @media (prefers-color-scheme: dark) {
+      .app__container .app__date {
+        color: #f0f0f07c; } }
+    @media (prefers-color-scheme: light) {
+      .app__container .app__date {
+        color: #000; } }
+  .app__container .section_sub_title {
+    text-align: left;
+    font-size: 40px;
+    padding: 1rem 0;
+    text-shadow: 0.5px 0.5px black; }
+  .app__container .section_action_container {
+    text-align: center; }
+  .app__container .social_icon {
+    width: 40px;
+    line-height: 40px;
+    vertical-align: middle;
+    font-size: 16pt; }
+  .app__container .content_small_title {
+    font-size: 1.2em;
+    color: #333333; }
+  .app__container hr {
+    display: block;
+    height: 1px;
+    border: 0;
+    border-top: 1px solid lightgray; }
+  .app__container a {
+    text-decoration: none; }
+  .app__container .twitter_icon {
+    color: #ffffff; }
+  .app__container .facebook_icon {
+    color: #ffffff; }
+  .app__container .telegram_icon {
+    color: #ffffff; }
+  @media screen and (min-width: 768px) {
+    .app__container .app__submit {
+      margin-left: auto;
+      margin-right: auto;
+      width: 300px; }
+    .app__container .app__speaker,
+    .app__container .app__sponsor {
+      width: 25%;
+      display: inline-block; }
+    .app__container .app__speaker .app__speaker-name {
+      margin-top: 0.5rem; }
+    .app__container .app__sponsor .app__sponsor-logo {
+      width: 70%; }
+    .app__container .app__sponsor .app__sponsor-gold {
+      width: 200%; }
+    .app__container .app__sponsor-gold-container .app__sponsor-gold {
+      max-width: 50%; }
+    .app__container .logo-small-subcontainer {
+      margin-top: 2em;
+      display: flex;
+      flex-direction: column;
+      align-items: center; }
+    .app__container .app_section_footer {
+      background-color: #000; } }
+  @media print {
+    .app__container .app__speaker,
+    .app__container .app__sponsor {
+      width: 25%;
+      display: inline-block; }
+    .app__container .app_section_footer {
+      display: none; } }
+  @media screen and (min-width: 992px) {
+    .app__container .app__container {
+      max-width: 960px; } }
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #666; }
+  a {
+    color: #9bc2ff; }
+  .logo-container-fullscreen .logo-container-fullscreen-mask {
+    border-color: transparent transparent #666 transparent; }
+  .logo-container-fullscreen .logo-container-fullscreen-mask-2-container .logo-container-fullscreen-mask-2-top {
+    border-color: transparent transparent #66666633 transparent; }
+  .logo-container-fullscreen .logo-container-fullscreen-mask-2-container .logo-container-fullscreen-mask-2-bottom {
+    background: #66666633; }
+  .app__container .twitter_icon {
+    color: #ffffff; }
+  .app__container .facebook_icon {
+    color: #ffffff; }
+  .app__container .telegram_icon {
+    color: #ffffff; } }
+
+.footer-links a img {
+  width: 18px;
+  padding: 0 0.5rem; }

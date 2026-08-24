@@ -1,0 +1,59 @@
+{
+    "lang": {
+        "zh": "Traditional Chinese",
+        "en": "English",
+        "ja": "Japanese",
+        "placeholder": "Language"
+    },
+    "appleInviesImage": "appleInvites_enUS.png",
+    "mainTitle": "iPlayground",
+    "addressTitle": "CPBAE, National Chengchi University (NCCU)",
+    "about": {
+        "title": "About",
+        "section1": "Starting around 2010, app development really took off, and we started seeing more app-related talks at different conferences — but most of them were pretty basic.<br>As people gained more experience, a group of devs realized those beginner topics just didn’t cut it anymore. They looked overseas and got blown away by how deep and broad those international events were. That’s when the idea hit: Taiwan needed a stage like that too! So in 2018, <strong>iPlayground</strong> kicked off for the first time.",
+        "section2": "Since then, <strong>iPlayground</strong> hasn’t been your average conference. Over the years, we’ve tried all kinds of formats — two-day events, one-day sessions, workshops, company-focused tracks, and even career advice rooms. We’ve had speakers from local stars to international pros, covering everything from development and testing to management, beginner tips, industry insights, and of course, those juicy insider stories and survival hacks. Every year feels like a new adventure.",
+        "section3": "Now in 2025, <strong>iPlayground</strong> is back with seven years of experience packed in, rocking a brand new look! It’s not just a conference anymore — it’s a full-on carnival for tech lovers. You’ll find the same great energy, plus fresh, exciting projects you’ve never seen before."
+    },
+    "staff": {
+        "title": "Staff"
+    },
+    "location": {
+        "title": "Location",
+        "address": "No. 187, Jinhua St., Da'an Dist., Taipei City 106304, Taiwan (R.O.C.)",
+        "transportationTitle": "Transportation",
+        "byBusTitle": "By Bus",
+        "byBusContent": "0N, 214, 214 Express, 237, 253, 606, 670, 671",
+        "byMRTTitle": "By MRT",
+        "byMRTContent": "Tamsui-Xinyi Line (Red) / Luzhou Line (Orange) → Dongmen Station, Exit 3: about 6–8 minutes on foot<br/>Xindian Line (Green) / Luzhou Line (Orange) → Guting Station, Exit 4: transfer to Bus 214 or 606 on Heping East Road, get off at “Public Enterprise Center” stop.",
+        "contactNumberTitle": "Contact Number",
+        "contactNumberContent": "+886-2-2341-9151",
+        "relatedLinksTitle": "Related Links",
+        "relatedLinksContent": "Other information links"
+    },
+    "schedule": {
+        "title": "Schedule",
+        "apiUrl": "https://raw.githubusercontent.com/iplayground/SessionData/refs/heads/2025/v1/schedule_en.json",
+        "HackMDtitle": "HackMD Collaborative Notes"
+    },
+    "speakers": {
+        "title": "Speakers",
+        "modalTitle": "Speaker",
+        "apiUrl": "https://raw.githubusercontent.com/iplayground/SessionData/refs/heads/2025/v1/speakers_en.json"
+    },
+    "sponsors": {
+        "specialThankstitle": "Special Thanks",
+        "sponsorsTitle": "Sponsors",
+        "individualSponsorsTitle": "Individual Sponsors",
+        "diamond": "Diamond",
+        "silver": "Silver",
+        "bronze": "Bronze",
+        "special": "Special Sponsors"
+    },
+    "join": "Join",
+    "hackMD": "HackMD",
+    "becomeASpeakerTitle": "Become a Speaker",
+    "codeOfConduct": {
+        "title": "Code of Conduct",
+        "content": "## iPlayground Code of Conduct\n\niPlayground is committed to providing a friendly, professional, and inclusive environment for all participants. We expect all attendees, speakers, sponsors, and volunteers to adhere to the following Code of Conduct:\n\n## Mutual Respect\n\n- Respect every participant, regardless of their background, identity, or views.\n- Avoid using offensive language or behavior, including but not limited to remarks about political stance, gender, race, religion, age, appearance, or disability.\n- Always approach others with kindness and empathy.\n\n## Professional Communication\n\n- Maintain an open and professional attitude in all interactions and discussions.\n- Listen respectfully to others’ viewpoints, even if you disagree.\n- When expressing different opinions, focus on ideas rather than personal attributes.\n\n## Creating a Safe Environment\n\n- Harassment, threats, or any form of discrimination will not be tolerated.\n- Respect personal space and boundaries of others.\n- If you feel uncomfortable or notice that someone else may be experiencing the same, please contact a staff member immediately.\n\n## Respect for Intellectual Property\n\n- Do not record audio, video presentations without prior permission.\n- When sharing ideas or works of others, please give appropriate credit.\n\n## Responsible Conduct\n\n- When using social media, apply the same principles of respect and professionalism.\n- Be mindful of your behavior to ensure it does not disrupt others or the event.\n\n## Compliance with Venue Rules\n\n- Follow all venue safety regulations and usage guidelines.\n- Please take care of the venue facilities. Smoking is strictly prohibited indoors. Help us keep the environment clean and tidy.\n- Food and drinks are not allowed inside the conference hall. Please enjoy them outside the hall.\n\n## Violation Handling\n\n- If there is a violation of this Code of Conduct, the organizers reserve the right to ask the violator to leave, revoke their participation privileges, or take other appropriate actions. No refund will be provided.\n\n## Reporting Mechanism\n\nIf you experience or witness any behavior that violates this Code of Conduct, please immediately contact on-site staff or send an email to support@iplayground.io.\n\nWe are committed to addressing every report seriously and taking appropriate actions.\n\nThank you for your cooperation. Together, let’s create a positive, professional, and enjoyable iPlayground experience for the iOS community!"
+    }
+}

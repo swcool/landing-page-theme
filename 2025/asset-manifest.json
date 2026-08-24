@@ -1,0 +1,25 @@
+{
+  "files": {
+    "main.css": "/2025/static/css/main.8567d116.css",
+    "main.js": "/2025/static/js/main.303db65a.js",
+    "static/js/453.b8e3504e.chunk.js": "/2025/static/js/453.b8e3504e.chunk.js",
+    "static/media/background_speakers.png": "/2025/static/media/background_speakers.8c55cf0caee87aa5f930.png",
+    "static/media/background_2025_small.png": "/2025/static/media/background_2025_small.7c9cd0dd2592477f1d3f.png",
+    "static/media/background_about.png": "/2025/static/media/background_about.ad05bc995bb16f63decf.png",
+    "static/media/background_2025.png": "/2025/static/media/background_2025.229c83bcfcde399525cd.png",
+    "static/media/2020.JPG": "/2025/static/media/2020.a3195db1aa84e4116783.JPG",
+    "static/media/background_2025_medium.png": "/2025/static/media/background_2025_medium.54ac41b3186bf5fa5ce6.png",
+    "static/media/2019Day2.JPG": "/2025/static/media/2019Day2.e4f0da8a32070e93908e.JPG",
+    "static/media/2019Day1.JPG": "/2025/static/media/2019Day1.4397e457e4421afd25d6.JPG",
+    "static/media/logo_small.png": "/2025/static/media/logo_small.0172a4e978012ad736ee.png",
+    "static/media/logo.png": "/2025/static/media/logo.0a89d7565ae5eea5d73e.png",
+    "index.html": "/2025/index.html",
+    "main.8567d116.css.map": "/2025/static/css/main.8567d116.css.map",
+    "main.303db65a.js.map": "/2025/static/js/main.303db65a.js.map",
+    "453.b8e3504e.chunk.js.map": "/2025/static/js/453.b8e3504e.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.8567d116.css",
+    "static/js/main.303db65a.js"
+  ]
+}

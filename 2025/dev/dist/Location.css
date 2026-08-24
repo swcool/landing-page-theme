@@ -1,0 +1,83 @@
+@charset "UTF-8";
+.location-section .heading-text {
+  color: rgba(50, 50, 50, 1);
+}
+
+.location-section {
+  padding: 64px 16px;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.location-text {
+  color: #222;
+}
+
+.location-text h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.location-text p {
+  font-size: 1rem;
+  margin: 0;
+  color: #555;
+}
+
+.map-container {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.map-container iframe {
+  border: none;
+  width: 100%;
+  max-width: 1200px;
+  height: 400px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.transport-info {
+  color: #333;
+  font-family: "Helvetica", sans-serif;
+  line-height: 1.6;
+  padding: 2rem;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.transport-info h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+  font-weight: bold;
+}
+
+.transport-info h3 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.5rem;
+  font-weight: normal;
+  color: #6b63ff;
+}
+
+.transport-info a {
+  color: #38409A;
+  text-decoration: underline;
+}
+
+.transport-info p {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+/* 📱 小螢幕縮高地圖 */
+@media (max-width: 720px) {
+  .map-container iframe {
+    height: 280px;
+  }
+}
+
+/*# sourceMappingURL=Location.css.map */

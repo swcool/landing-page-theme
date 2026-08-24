@@ -1,0 +1,67 @@
+{
+  "social": [
+    {
+      "id": "discord",
+      "label": "Discord",
+      "url": "https://discord.gg/xS8yMKbbjB",
+      "icon": "img/svg/media/discord.svg"
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/theiPlayground/",
+      "icon": "img/svg/media/facebook.svg"
+    },
+    {
+      "id": "twitter",
+      "label": "Twitter / X",
+      "url": "https://twitter.com/theiPlayground",
+      "icon": "img/svg/media/twitter.svg"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "url": "https://youtube.com/@iplaygroundtaiwan",
+      "icon": "img/svg/media/youtube.svg"
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "url": "https://www.threads.com/@iplayground.tw",
+      "icon": "img/svg/media/threads.svg"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/iplayground.tw/",
+      "icon": "img/ig.png"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/iplayground/?viewAsMember=true",
+      "icon": "img/svg/media/linkedin.svg"
+    }
+  ],
+  "important": {
+    "cfp_form": { "zh": "https://forms.gle/GfDT4xm5EKq7d84i9", "en": "https://forms.gle/UJgyMUniX4f7EHvN8" },
+    "sponsor_referral": "https://discord.com/channels/1256984270346649702/1492056108901204058/1497859375203614750",
+    "venue_traffic": "https://cpbae.nccu.edu.tw/cpbae-service-nx2/traffic?random=1751004674691",
+    "coc": "https://github.com/iplayground/code_of_conduct",
+    "apple_event_calendar": "https://developer.apple.com/community/events/",
+    "podcast_spotify": "https://open.spotify.com/show/033B3aK3IHNEc5ugVxxmfP?si=d112f402bba74894",
+    "podcast_youtube": "https://www.youtube.com/playlist?list=PLJN8Q2M8xEClcMjIhNGA075-KwTOcFadF",
+    "podcast_apple": "https://podcasts.apple.com/tw/podcast/iplayground-2026/id6786981157",
+    "iplayground_2020": "https://iplayground.io/2020",
+    "iplayground_2019": "https://iplayground.io/2019",
+    "iplayground_2018": "https://iplayground.io/2018",
+    "iplayground_2024": "https://iplayground.io/2024",
+    "iplayground_2025": "https://iplayground.io/2025",
+    "linkedin_event": "https://www.linkedin.com/events/7480204153466667008/?viewAsMember=true"
+  },
+  "contact": {
+    "support": "mailto:support@iplayground.io",
+    "cfp": "mailto:session@iplayground.io",
+    "sponsor": "mailto:support@iplayground.io"
+  }
+}
